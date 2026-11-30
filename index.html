@@ -189,6 +189,123 @@ body:not(.searching) #sections section:not(.open) .card:nth-child(3){grid-column
 @media (max-width:600px){.sugg{position:fixed;left:12px;right:12px;top:auto;margin-top:6px}.sugg a small{display:none}}
 
 .path+.donate{margin-top:14px}
+/* ---- SudoChef Roadmaps (featured) ---- */
+.srm{background:var(--surface);border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));border-radius:16px;padding:20px;margin:18px 0 26px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 8%,transparent)}
+.srm-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.srm-kick{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent2)}
+.srm h3{font-family:var(--display);font-size:clamp(20px,3.2vw,26px);margin:4px 0 6px;letter-spacing:-.02em}
+.srm-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.srm-note{display:flex;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;padding:11px 13px;font-size:13.5px;margin:0 0 14px}
+.srm-note b{color:var(--fg)}
+.srm details{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:10px;overflow:hidden}
+.srm details[open]{border-color:color-mix(in srgb,var(--accent2) 50%,var(--line))}
+.srm summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 14px;font-weight:700}
+.srm summary::-webkit-details-marker{display:none}
+.srm summary .ic{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--surface-2);font-size:16px}
+.srm summary .tt{flex:1;min-width:0}
+.srm summary .tt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:1px}
+.srm summary .pc{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.srm summary .chev{transition:transform .2s;color:var(--muted)}
+.srm details[open] summary .chev{transform:rotate(90deg)}
+.srm .mini{height:4px;background:var(--surface-2);border-radius:4px;width:70px;overflow:hidden}
+.srm .mini i{display:block;height:100%;background:var(--accent2);width:0}
+.srm-body{padding:4px 14px 16px}
+.srm-bar{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.srm-bar .tr{flex:1;height:8px;background:var(--surface-2);border-radius:8px;overflow:hidden}
+.srm-bar .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+.srm ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.srm li.st{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.srm li.st:first-child{border-top:0}
+.srm li.st input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:1px 0 0;border:2px solid var(--muted);border-radius:6px;cursor:pointer;display:grid;place-items:center}
+.srm li.st input:checked{background:var(--accent2);border-color:var(--accent2)}
+.srm li.st input:checked::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.srm li.st .sx{flex:1;min-width:0;font-size:14px}
+.srm li.st .sx a{color:var(--fg);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent2) 60%,transparent)}
+.srm li.st .sx a:hover{color:var(--accent2)}
+.srm li.st .sx b.k{font-family:var(--mono);font-size:11px;color:var(--accent2);margin-right:6px}
+.srm li.st .sx span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.srm li.st.done .sx a{opacity:.65;text-decoration:line-through}
+.srm li.st.pf .sx>strong{color:var(--accent)}
+.srm-h{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent2);margin:18px 0 6px}
+.lad{display:grid;gap:8px}
+.lad .rung{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.lad .rung.xp{border-style:dashed}
+.lad .rh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;font-family:var(--mono);color:var(--muted);margin-bottom:6px}
+.lad .rh b{color:var(--fg)}
+.lad .ce{display:flex;flex-wrap:wrap;gap:6px}
+.lad .c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--fg);text-decoration:none}
+.lad .c:hover{border-color:var(--accent2)}
+.lad .c i{font-style:normal;font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid}
+.lad .c i.n{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 50%,transparent)}
+.lad .c i.v{color:var(--tip);border-color:color-mix(in srgb,var(--tip) 50%,transparent)}
+.lad .c i.h{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.lad .c i.j{color:var(--fg);border-color:var(--muted)}
+.lad .rn{font-size:12.5px;color:var(--muted);margin-top:6px}
+.srm-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:13px}
+.srm-meta div{background:var(--surface-2);border-radius:10px;padding:9px 11px}
+.srm-meta b{display:block;font-family:var(--mono);font-size:11px;color:var(--accent2);margin-bottom:3px}
+.srm-quote{margin-top:10px;font-size:13.5px;border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 10px 10px 0}
+.srm-share{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.srm-share button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px;padding:8px 13px;border:1px solid var(--accent2);background:transparent;color:var(--fg)}
+.srm-share button.pri{background:var(--accent2);color:var(--bg)}
+.srm-share .ok{font-size:12.5px;color:var(--accent2);align-self:center}
+.srm-nv{font-size:13px}
+.srm-nv summary{font-weight:600;font-size:13.5px;padding:10px 14px}
+.srm-nv .bd{padding:0 14px 12px;color:var(--muted)}
+.srm-nv .bd p{margin:6px 0}
+.srm-viewing{background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+.srm-viewing button{font:inherit;font-size:12.5px;margin-left:8px;cursor:pointer;background:none;border:0;color:var(--accent);font-weight:700;text-decoration:underline}
+.more-lbl{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:6px 0 10px}
+body.searching .srm{display:none}
+body.searching .more-lbl{display:none}
+@media (max-width:759px){.srm{padding:14px}.srm-meta{grid-template-columns:1fr}.srm .mini{display:none}.srm summary{padding:12px}}
+.srm details.srm-pick{border:1px solid color-mix(in srgb,var(--accent2) 55%,var(--line));background:var(--surface-2)}
+.srm details.srm-pick>summary{font-family:var(--display);font-size:18px;padding:14px 16px;justify-content:space-between}
+.srm details.srm-pick>summary .chev{color:var(--accent2)}
+.srm details.srm-pick[open]>summary .chev{transform:rotate(90deg)}
+.srm-list{padding:0 10px 12px}
+.srm-nvnote{font-size:12px;color:var(--muted);margin:14px 2px 0;line-height:1.5}
+.srm-nvnote b{color:var(--fg);font-weight:600}
+.quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:12px;padding:12px 14px;margin:0 0 4px;font-size:14px}
+.quiz-open{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--accent);color:#fff;white-space:nowrap}
+.qz-ov{position:fixed;inset:0;z-index:1000;background:rgba(10,6,12,.72);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.qz{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--line));border-radius:18px;padding:22px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.qz-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;font-size:14px}
+.qz-top{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--accent2);font-weight:700;margin-right:40px}
+.qz-tr{flex:1;height:6px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.qz-tr i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+.qz h4{font-family:var(--display);font-size:clamp(19px,4.6vw,23px);line-height:1.25;margin:16px 0 14px;letter-spacing:-.01em}
+.qz-opts{display:grid;gap:8px}
+.qz-o{font:inherit;font-size:15px;text-align:left;cursor:pointer;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);transition:border-color .15s,background .15s}
+.qz-o:hover,.qz-o:focus-visible{border-color:var(--accent2);outline:none}
+.qz-o.on{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 14%,var(--bg))}
+.qz-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+.qz-nav button{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border-radius:10px;padding:9px 14px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.qz-nav button:disabled{opacity:.35;cursor:default}
+.qz-nav .qz-f{background:var(--accent2);border-color:var(--accent2);color:var(--bg)}
+.qz-end{display:flex;gap:8px}
+.qz-res p{font-size:14.5px;margin:0 0 10px}
+.qz-kick{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;margin-top:16px}
+.qz-res h4{margin:4px 0 8px;font-size:clamp(24px,6vw,30px)}
+.qz-said{color:var(--muted)}
+.qz-run{font-size:14px;background:var(--surface-2);border-radius:10px;padding:9px 12px;margin:4px 0 6px}
+.qz-h{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent2);margin:14px 0 6px}
+.qz-res ul{margin:0;padding-left:18px;font-size:14px}
+.qz-res li{margin:4px 0}
+.qz-res a{color:var(--accent2);font-weight:700}
+
+.sec-head .lbl.orient{color:var(--accent)}
+.donate+.path{margin-top:14px}
+#labs .featured{margin:14px 0 18px}
+.donate{background:transparent;border:1px solid color-mix(in srgb,var(--tip) 55%,transparent);padding:10px 14px;gap:10px 14px}
+.donate p{font-size:13.5px;color:var(--muted)}
+.donate p b{color:var(--tip)}
+.donate .dbtn{font-size:13px;padding:7px 13px;background:transparent;color:var(--tip);border:1px solid var(--tip)}
+.donate .dbtn:hover{background:var(--tip);color:#1b1420}
+.donate .dshort{display:none}
+@media (max-width:759px){.donate{flex-wrap:nowrap;padding:9px 12px;margin-top:12px}.donate .dlong{display:none}.donate .dshort{display:block;font-size:13px;color:var(--fg);flex:1 1 auto}.donate .dbtn{padding:7px 11px;font-size:12.5px}}
+
+body.searching #labs .featured{display:none}
 </style>
 
 <header class="top">
@@ -217,18 +334,19 @@ body:not(.searching) #sections section:not(.open) .card:nth-child(3){grid-column
       <span class="chip">beginner → advanced</span>
       <span class="chip">last reviewed Nov 2026</span>
     </div>
+    <div class="donate">
+      <p class="dshort">☕ Help me keep building to make tech accessible to everyone, equally!</p>
+      <p class="dlong">☕ I spend countless hours helping people break into tech, secure their builds, find missing persons with OSINT, and stay safe online — and building learning guides worth thousands, all for <b>FREE</b>. Help me keep building to make tech accessible to everyone, equally!</p>
+      <a class="dbtn" href="https://buymeacoffee.com/n8nymphh" target="_blank" rel="noopener noreferrer">Buy me a coffee →</a>
+    </div>
     <nav class="path" aria-label="Learning path">
-      <a class="step" href="#foundations"><div class="n">STEP 01</div><div class="t">Foundations</div><div class="d">Code, Linux & networking basics</div></a>
-      <a class="step" href="#roadmaps"><div class="n">STEP 02</div><div class="t">Roadmaps</div><div class="d">Pick a direction & study plan</div></a>
-      <a class="step" href="#labs"><div class="n">STEP 03</div><div class="t">Hands-On Labs</div><div class="d">Practice on real targets</div></a>
+      <a class="step" href="#roadmaps"><div class="n">STEP 01</div><div class="t">Roadmaps</div><div class="d">Pick a direction & study plan</div></a>
+      <a class="step" href="#foundations"><div class="n">STEP 02</div><div class="t">Foundations</div><div class="d">Code, Linux & networking basics</div></a>
+      <a class="step" href="#labs"><div class="n">STEP 03</div><div class="t">Hands-On Labs</div><div class="d">Practice on real targets · featuring HTB</div></a>
       <a class="step" href="#web"><div class="n">STEP 04</div><div class="t">Pick a Track</div><div class="d">Web · Red · Blue · OSINT · RE</div></a>
       <a class="step" href="#certs"><div class="n">STEP 05</div><div class="t">Get Certified</div><div class="d">Free exam prep & scholarships</div></a>
       <a class="step" href="#community"><div class="n">STEP 06</div><div class="t">Join FemmeTech</div><div class="d">Community, mentorship & events</div></a>
     </nav>
-    <div class="donate">
-      <p>☕ I spend countless hours helping people break into tech, secure their builds, find missing persons with OSINT, and stay safe online — and building learning guides worth thousands, all for <b>FREE</b>. Help me keep building to make tech accessible to everyone, equally!</p>
-      <a class="dbtn" href="https://buymeacoffee.com/n8nymphh" target="_blank" rel="noopener noreferrer">Buy me a coffee →</a>
-    </div>
     <aside class="featured" aria-label="Featured partner">
       <div>
         <div class="flbl">★ FEATURED PARTNER</div>
@@ -290,7 +408,30 @@ body:not(.searching) #sections section:not(.open) .card:nth-child(3){grid-column
 
 /* ---- data ---- */
 var DATA=[
- {id:"foundations",num:"01",lbl:"START HERE",title:"Foundations — Code, Linux & Networking",
+ {id:"roadmaps",num:"01",lbl:"ORIENT",lc:"orient",title:"Roadmaps & Study Plans",
+  intro:"Tech is huge. These maps show the terrain so you can pick a direction instead of wandering.",
+  items:[
+   ["roadmap.sh — Cybersecurity","https://roadmap.sh/cyber-security","The visual step-by-step cyber roadmap.","roadmap","","pop"],
+   ["Paul Jerimy Cert Roadmap","https://pauljerimy.com/security-certification-roadmap/","Every security cert, mapped by domain & level.","certs"],
+   ["dragkob Cert Roadmap","https://dragkob.com/security-certification-roadmap","Alternative, regularly updated cert map.","certs"],
+   ["Book of Secret Knowledge","https://github.com/trimstray/the-book-of-secret-knowledge","Massive list of tools, cheatsheets & manuals.","mega list","","gem"],
+   ["Hacker Roadmap","https://github.com/Hacking-Notes/Hacker-Roadmap","Detailed plan toward pentesting proficiency.","roadmap"],
+   ["TryHackMe Roadmap","https://github.com/uttambodara/TryHackMeRoadmap","An ordered path through THM rooms.","roadmap"],
+   ["90 Days of CyberSecurity","https://github.com/farhanashrafdev/90DaysOfCyberSecurity","A 90-day daily study plan.","study plan"],
+   ["Tools of the Trade","https://github.com/cjbarber/ToolsOfTheTrade","Curated SaaS & tools for builders.","mega list"],
+   ["DFIRmadness 5 Pillars","https://github.com/DFIRmadness/5pillars","How to become a security pro, with free resources.","guide"],
+   ["AppSecExplained","https://appsecexplained.gitbook.io/appsecexplained","Start-here wiki for application security.","appsec"],
+   ["Beginner Bug Bounty","https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters","Nahamsec's starter pack for bug bounty.","bug bounty"],
+   ["OSSU Computer Science","https://github.com/ossu/computer-science","A free self-taught CS degree path.","cs"],
+   ["learn-anything.xyz","https://learn-anything.xyz/","Community learning maps for any topic.","meta"],
+   ["awesome-pentest","https://github.com/enaqx/awesome-pentest","Curated master list of pentest resources.","mega list"],
+   ["awesome-osint","https://github.com/jivoi/awesome-osint","Curated master list of OSINT resources.","mega list"],
+   ["awesome-incident-response","https://github.com/meirwah/awesome-incident-response","Curated DFIR & IR tools and resources.","mega list"],
+   ["awesome-ctf","https://github.com/apsdehal/awesome-ctf","Curated CTF frameworks, tools & wargames.","mega list"],
+   ["CISA Cyber Career Pathways","https://niccs.cisa.gov/tools/cyber-career-pathways-tool","Map security roles, skills & how they connect.","careers","","rec"]
+  ]},
+
+ {id:"foundations",num:"02",lbl:"START HERE",title:"Foundations — Code, Linux & Networking",
   intro:"You can't secure what you don't understand. Get comfortable with a language, the Linux command line, and how networks move data before anything else.",
   tip:"New to all of it? Do CS50x or freeCodeCamp alongside the Linux + networking basics. One project beats ten tutorials — build something small.",
   items:[
@@ -336,30 +477,6 @@ var DATA=[
    ["GNS3","https://www.gns3.com/","Free network emulation for realistic labs.","networking"],
    ["Protocol Explorer", "https://protocol-explorer-alpha.vercel.app/", "Interactive animated lessons on how DNS, TCP, TLS and more actually work.", "networking","","gem"],
    ["QuickRef.ME", "https://quickref.me/", "Quick-reference cheat sheets for languages and dev tools.", "cheatsheet"]
-  ]},
-
- {id:"roadmaps",num:"02",lbl:"ORIENT",title:"Roadmaps & Study Plans",
-  intro:"Cybersecurity is huge. These maps show the terrain so you can pick a direction instead of wandering.",
-  tip:"Don't try to learn everything. Skim one roadmap, choose ONE track that excites you, and go deep. You can branch later.",
-  items:[
-   ["roadmap.sh — Cybersecurity","https://roadmap.sh/cyber-security","The visual step-by-step cyber roadmap.","roadmap","","pop"],
-   ["Paul Jerimy Cert Roadmap","https://pauljerimy.com/security-certification-roadmap/","Every security cert, mapped by domain & level.","certs"],
-   ["dragkob Cert Roadmap","https://dragkob.com/security-certification-roadmap","Alternative, regularly updated cert map.","certs"],
-   ["Book of Secret Knowledge","https://github.com/trimstray/the-book-of-secret-knowledge","Massive list of tools, cheatsheets & manuals.","mega list","","gem"],
-   ["Hacker Roadmap","https://github.com/Hacking-Notes/Hacker-Roadmap","Detailed plan toward pentesting proficiency.","roadmap"],
-   ["TryHackMe Roadmap","https://github.com/uttambodara/TryHackMeRoadmap","An ordered path through THM rooms.","roadmap"],
-   ["90 Days of CyberSecurity","https://github.com/farhanashrafdev/90DaysOfCyberSecurity","A 90-day daily study plan.","study plan"],
-   ["Tools of the Trade","https://github.com/cjbarber/ToolsOfTheTrade","Curated SaaS & tools for builders.","mega list"],
-   ["DFIRmadness 5 Pillars","https://github.com/DFIRmadness/5pillars","How to become a security pro, with free resources.","guide"],
-   ["AppSecExplained","https://appsecexplained.gitbook.io/appsecexplained","Start-here wiki for application security.","appsec"],
-   ["Beginner Bug Bounty","https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters","Nahamsec's starter pack for bug bounty.","bug bounty"],
-   ["OSSU Computer Science","https://github.com/ossu/computer-science","A free self-taught CS degree path.","cs"],
-   ["learn-anything.xyz","https://learn-anything.xyz/","Community learning maps for any topic.","meta"],
-   ["awesome-pentest","https://github.com/enaqx/awesome-pentest","Curated master list of pentest resources.","mega list"],
-   ["awesome-osint","https://github.com/jivoi/awesome-osint","Curated master list of OSINT resources.","mega list"],
-   ["awesome-incident-response","https://github.com/meirwah/awesome-incident-response","Curated DFIR & IR tools and resources.","mega list"],
-   ["awesome-ctf","https://github.com/apsdehal/awesome-ctf","Curated CTF frameworks, tools & wargames.","mega list"],
-   ["CISA Cyber Career Pathways","https://niccs.cisa.gov/tools/cyber-career-pathways-tool","Map security roles, skills & how they connect.","careers","","rec"]
   ]},
 
  {id:"labs",num:"03",lbl:"PRACTICE",title:"Hands-On Platforms & Labs",
@@ -453,6 +570,9 @@ var DATA=[
   intro:"Network, Active Directory and infrastructure attack skills — the OSCP/CPTS world. Standard industry tooling; use only on systems you're authorized to test.",
   tip:"Heads up: much of this is powerful offensive tooling. It's here because it's industry-standard and you'll meet it in every pentest course — but run it only in your lab or authorized engagements.",
   items:[
+   ["nmap-reference by SudoChef","https://github.com/commit-issues/nmap-reference","Clean, practical nmap reference: scan combos, flags, NSE scripts, CTF vs real world.","scanning","","gem"],
+   ["enumeration-reference by SudoChef","https://github.com/commit-issues/enumeration-reference","What to do after the scan: web, DNS, SMB, SNMP, API fuzzing and more.","enumeration","","gem"],
+   ["exploitation-reference by SudoChef","https://github.com/commit-issues/exploitation-reference","Plain-English exploitation: shells, SQLi, LFI, SSRF, buffer overflows, evasion.","exploitation","","gem"],
    ["HackTricks","https://hacktricks.wiki/","The red-teamer's encyclopedia of techniques.","mega wiki","","rec"],
    ["HackTricks AI","https://ai.hacktricks.wiki/","Chat with HackTricks & prep for certs.","ai"],
    ["PayloadsAllTheThings","https://github.com/swisskyrepo/PayloadsAllTheThings","Payloads & bypasses for every vuln class.","payloads"],
@@ -576,12 +696,12 @@ var DATA=[
    ["Shodan","https://www.shodan.io/","Search engine for internet-connected devices.","search"],
    ["FOFA","https://en.fofa.info/","Cyberspace mapping search engine.","search"],
    ["Intelligence X","https://intelx.io/","Search Tor, data leaks & the public web.","search"],
-   ["crt.sh","https://crt.sh/","Certificate-transparency / subdomain search.","recon","","gem"],
+   ["Google Dorking by SudoChef","https://github.com/commit-issues/google-dorking","Complete dorking & search-engine intelligence reference: Google, Bing, Yandex, Shodan, GitHub.","dorks","","gem"],
    ["Subdomain Finder","https://subdomainfinder.c99.nl/","Web-based subdomain enumeration.","recon"],
    ["Wayback Machine","https://web.archive.org/","Inspect historical versions of sites.","archive"],
    ["GHunt","https://github.com/mxrch/GHunt","Investigate Google accounts from an email.","people"],
    ["Osintgram","https://github.com/Datalux/Osintgram","Instagram OSINT (may be rate-limited).","social"],
-   ["Google Dork Cheatsheet","https://gist.github.com/sundowndev/283efaddbcf896ab405488330d1bbc06","Advanced search-operator reference.","dorks"],
+   ["crt.sh","https://crt.sh/","Certificate-transparency / subdomain search.","recon"],
    ["OSINT At Home","https://www.youtube.com/playlist?list=PLrFPX1Vfqk3ehZKSFeb9pVIHqxqrNW8Sy","Video series on geolocation OSINT.","video"],
    ["Sherlock","https://github.com/sherlock-project/sherlock","Hunt a username across 400+ social networks.","people"],
    ["bugbounty.info", "https://bugbounty.info/", "Living wiki of bug bounty recon methodology.", "recon"],
@@ -749,7 +869,7 @@ var BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 DATA.forEach(function(s){
   var sec=el('section');sec.id=s.id;
   var head=el('div','sec-head');
-  head.appendChild(el('span','lbl',s.lbl));
+  head.appendChild(el('span','lbl'+(s.lc?' '+s.lc:''),s.lbl));
   head.appendChild(el('h2',null,s.title));
   if(s.num) head.appendChild(el('span','num','STEP '+s.num));
   sec.appendChild(head);
@@ -865,6 +985,323 @@ q.addEventListener('input',function(){document.body.classList.toggle('searching'
   var still=false; try{still=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
   if(!still) setInterval(function(){if(document.activeElement!==q&&!q.value){i=(i+1)%words.length;show();}},2200);
 })();
+/* ---- SudoChef Roadmaps (featured card) ---- */
+(function(){
+var RM=[
+ {id:'base',ic:'🧂',name:'Before you start: Foundations',sub:'Shared basics for every roadmap',steps:[
+  ['HTB Academy: Information Security Foundations','https://www.hackthebox.com/hacker/htb-for-beginners','Start here. A free beginner path, plus 200 free Cubes for HTB Academy when you sign up.'],
+  ['Networking: Cisco Networking Basics','https://www.netacad.com/courses/networking/networking-basics','How devices talk: IP, ports, routing, and DNS.'],
+  ['Linux: Linux Journey','https://linuxjourney.com/','The command line, files, permissions, and processes.'],
+  ['Windows: HTB Windows Fundamentals','https://academy.hackthebox.com/course/preview/windows-fundamentals','Users, permissions, services, and PowerShell basics.'],
+  ['Python: CS50P','https://cs50.harvard.edu/python/','Enough Python to read and write small scripts.'],
+  ['SQL: SQLBolt','https://sqlbolt.com/','Querying data, which you\'ll do in logs and web apps.'],
+  ['Security basics: Professor Messer','https://www.professormesser.com/','Core security concepts, free and well explained.']
+ ]},
+ {id:'soc',ic:'🛡️',name:'SOC Analyst',sub:'Watch, detect, and respond (blue team)',steps:[
+  ['Practical Networking','https://www.practicalnetworking.net/','Packets and protocols, at the depth an analyst needs.'],
+  ['Professor Messer','https://www.professormesser.com/','Security+ level concepts, which most SOC postings ask for.'],
+  ['TryHackMe: SOC Level 1','https://tryhackme.com/','Guided, hands-on SOC labs.'],
+  ['Splunk (Free)','https://www.splunk.com/en_us/download/splunk-enterprise.html','Learn to search logs in a real SIEM.'],
+  ['MITRE ATT&CK','https://attack.mitre.org/','The shared map of attacker techniques.'],
+  ['LetsDefend','https://letsdefend.io/','Work alerts in a simulated SOC.'],
+  ['CyberDefenders','https://cyberdefenders.org/','Blue-team investigation challenges.'],
+  ['The DFIR Report','https://thedfirreport.com/','Read real intrusions from start to finish.']
+ ],pf:'Write up 3 investigations (alert → evidence → verdict) and post them on GitHub.',
+ lad:[
+  ['1','Entry',[['CompTIA Security+','https://www.comptia.org/en/certifications/security/','n'],['ISC2 CC','https://www.isc2.org/certifications/cc','n'],['Cisco CCST Cybersecurity','https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccst-cybersecurity.html','v']],'Security+ shows up in about 70% of entry-level SOC postings and is widely used for U.S. government roles.'],
+  ['2','Hands-on',[['TryHackMe SAL1','https://tryhackme.com/certification/security-analyst-level-1','h'],['BTL1','https://www.centri.org/certifications/blue-team-level-1','h'],['HTB CDSA','https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst','h'],['Cisco CyberOps Associate','https://cisco.com/c/en/us/training-events/training-certifications/certifications/associate/cyberops-associate.html','v']],'Cisco CyberOps Associate is DoD-approved for CSSP analyst and incident responder roles.'],
+  ['3','Experienced',[['CompTIA CySA+','https://www.comptia.org/en/certifications/cybersecurity-analyst/','n']],'Easier exam than OSCP or CPTS, but CompTIA recommends about 4 years of experience first.']
+ ],jobs:'SOC Analyst (Tier 1–2), Security Analyst, Incident Responder, Threat Intel Analyst',sec:'Government and defense, healthcare, finance, and MSSPs (companies that run SOCs for clients)',
+ quote:'<b>SudoChef\'s note:</b> From my experience, Cisco networking is in most hospitals, many government buildings, and some universities. If you want to defend those places, you\'ll be protecting Cisco gear, so knowing how it works and how it gets attacked puts you ahead of other applicants.'},
+ {id:'cloud',ic:'☁️',name:'Cloud Security',sub:'Secure AWS, Azure, and Kubernetes',steps:[
+  ['AWS Skill Builder','https://skillbuilder.aws/','Free AWS fundamentals from the source.'],
+  ['Microsoft Learn','https://learn.microsoft.com/en-us/training/','Free Azure and security training paths.'],
+  ['Cloud Security Alliance','https://cloudsecurityalliance.org/education/','Vendor-neutral cloud security concepts.'],
+  ['flaws.cloud','http://flaws.cloud/','Find common AWS mistakes, level by level.'],
+  ['CloudGoat','https://github.com/RhinoSecurityLabs/cloudgoat','Deploy vulnerable AWS scenarios and break them.'],
+  ['PwnedLabs','https://pwnedlabs.io/','Realistic cloud attack and defense labs.'],
+  ['Hacking The Cloud','https://hackingthe.cloud/','A reference of cloud attack techniques.'],
+  ['Kubernetes Goat','https://madhuakula.com/kubernetes-goat/','Learn container and Kubernetes security.']
+ ],pf:'Build a small cloud lab, attack it, then fix it. Document the before and after on GitHub.',
+ lad:[
+  ['1','Entry',[['AWS Cloud Practitioner','https://aws.amazon.com/certification/certified-cloud-practitioner/','v']],'The easiest cloud cert. It proves you know the AWS basics.'],
+  ['2','Concepts',[['CCSK','https://cloudsecurityalliance.org/education/ccsk','n']],'Cloud security that applies to any provider.'],
+  ['3','Specialist',[['AWS Security Specialty','https://aws.amazon.com/certification/certified-security-specialty/','v']],'A well-known cloud security cert for AWS-heavy employers.']
+ ],jobs:'Cloud Security Engineer, Cloud Security Analyst, DevSecOps Engineer',sec:'Tech and SaaS, finance, and any company that runs on AWS or Azure'},
+ {id:'ai',ic:'🤖',name:'AI Red Teaming',sub:'Break LLMs and AI systems, safely',steps:[
+  ['CS50P — Python','https://cs50.harvard.edu/python/','Most AI tooling is Python.'],
+  ['OWASP Top 10 for LLM Apps','https://genai.owasp.org/llm-top-10/','The most common ways AI apps go wrong.'],
+  ['MITRE ATLAS','https://atlas.mitre.org/','ATT&CK, but for attacks on AI.'],
+  ['Gandalf by Lakera','https://gandalf.lakera.ai/','A free prompt injection game.'],
+  ['HackTricks AI','https://ai.hacktricks.wiki/','A reference of AI attack techniques.'],
+  ['OSAI Notes & Research','https://kongsec.github.io/OSAINotesResearch/','22 study modules on AI red teaming.'],
+  ['HarmBench','https://www.harmbench.org/','How researchers test AI safety at scale.'],
+  ['Gray Swan Arena','https://app.grayswan.ai/arena','Compete in live AI red-teaming challenges.']
+ ],pf:'Publish your findings: prompts that worked, why they worked, and how to defend against them.',
+ lad:[
+  ['1','Hands-on',[['HTB COAE','https://www.hackthebox.com/blog/htb-coae-announcement','h']],'This field is new, so there\'s no standard cert yet. Your portfolio matters most.']
+ ],jobs:'AI Red Teamer, AI Security Researcher, LLM Security Engineer',sec:'AI labs, big tech, security consultancies, and government AI safety programs'},
+ {id:'osint',ic:'🔎',name:'OSINT Investigator',sub:'Find answers in public information',steps:[
+  ['OSINT Framework','https://osintframework.com/','A map of OSINT tools by category.'],
+  ['Google Dorking by SudoChef','https://github.com/commit-issues/google-dorking','Make search engines do the digging: Google, Bing, Yandex, Shodan, and GitHub.'],
+  ['Bellingcat Toolkit','https://bellingcat.gitbook.io/toolkit','The tools investigators actually use.'],
+  ['Sherlock','https://github.com/sherlock-project/sherlock','Find a username across hundreds of sites.'],
+  ['Wayback Machine','https://web.archive.org/','See what a page said before it changed.'],
+  ['crt.sh + Shodan','https://crt.sh/','Map domains and internet-facing devices. <a href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer">Shodan</a>'],
+  ['OSINT At Home','https://www.youtube.com/playlist?list=PLrFPX1Vfqk3ehZKSFeb9pVIHqxqrNW8Sy','Short video walkthroughs of real techniques.'],
+  ['EFF Surveillance Self-Defense','https://ssd.eff.org/','Protect yourself while you investigate.']
+ ],pf:'Write up a practice investigation on a fictional or consenting target, with sources for every claim.',
+ lad:[
+  ['1','Hands-on',[['TCM PORP','https://certifications.tcm-sec.com/porp/','h']],'A practical exam: you investigate and write a report. TCM offers 20% off for service members.'],
+  ['2','Advanced',[['GIAC GOSI','https://www.giac.org/certification/gosi','n']],'The best-known OSINT cert. It\'s expensive, so it\'s often employer-paid.']
+ ],jobs:'OSINT Analyst, Threat Intelligence Analyst, Investigator, Due Diligence Analyst',sec:'Law enforcement, journalism, corporate security, and government'},
+ {id:'pt',ic:'🗡️',name:'Pentester',sub:'Hack systems with permission, then report',steps:[
+  ['OverTheWire','https://overthewire.org/wargames/','Linux skills, through games.'],
+  ['HTB Academy','https://academy.hackthebox.com/','Structured pentesting modules.'],
+  ['nmap-reference by SudoChef','https://github.com/commit-issues/nmap-reference','Scan like a pro: the scans, flags, and scripts that matter.'],
+  ['enumeration-reference by SudoChef','https://github.com/commit-issues/enumeration-reference','What to do after the scan, service by service.'],
+  ['Hack The Box','https://www.hackthebox.com/','Practice on real vulnerable machines.'],
+  ['HackTricks','https://hacktricks.wiki/','The go-to attack technique reference.'],
+  ['exploitation-reference by SudoChef','https://github.com/commit-issues/exploitation-reference','Get the shell: exploits, shells, and what to do when they fail.'],
+  ['PEASS-ng','https://github.com/peass-ng/PEASS-ng','Find privilege escalation paths.'],
+  ['GOAD + BloodHound','https://github.com/Orange-Cyberdefense/GOAD','Build an AD lab and map attack paths. <a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer">BloodHound</a>'],
+  ['Pentest Report Templates','https://pentestreports.com/templates','The report is what clients pay for.']
+ ],pf:'Write 3 professional reports on retired HTB machines and post them on GitHub.',
+ lad:[
+  ['1','Entry',[['CompTIA Security+','https://www.comptia.org/en/certifications/security/','n']],'The baseline that gets you past HR filters.'],
+  ['2','Hands-on',[['TryHackMe PT1','https://tryhackme.com/certification/junior-penetration-tester','h']],'An affordable first practical pentest exam.'],
+  ['3','Mid-level',[['HTB CPTS','https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist','h'],['OSCP+','https://www.offsec.com/courses/pen-200/','h']],'OSCP and CPTS are proof, and a flex amongst some crowds. In the real world, though, OSCP is considered the most universally recognized mid-level certification, appearing as a requirement in most penetration tester job postings globally.'],
+  ['★','Expert · beyond entry',[['HTB CAPE','https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert','h'],['OSEP','https://www.offsec.com/courses/pen-300/','h'],['OSWE','https://www.offsec.com/courses/web-300/','h'],['OSED','https://www.offsec.com/courses/exp-301/','h'],['GIAC GXPN','https://www.giac.org/certification/gxpn','n'],['OSEE','https://www.offsec.com/courses/exp-401/','h']],'For after OSCP. Pass OSEP, OSWE, and OSED to earn OSCE³. OSEE is OffSec\'s hardest.','xp']
+ ],jobs:'Penetration Tester, Red Team Operator, Security Consultant',sec:'Consultancies, government and defense contractors, finance, and big tech'},
+ {id:'bb',ic:'🐞',name:'Bug Bounty',sub:'Find web bugs and get paid',steps:[
+  ['PortSwigger Web Academy','https://portswigger.net/web-security','The best free web hacking course.'],
+  ['OWASP Top 10','https://owasp.org/www-project-top-ten/','The most common web vulnerabilities.'],
+  ['Burp Suite Community / Caido','https://portswigger.net/burp/communitydownload','Intercept and modify web traffic. <a href="https://caido.io/" target="_blank" rel="noopener noreferrer">Caido</a>'],
+  ['Hacker101','https://www.hacker101.com/','Free lessons and CTFs from HackerOne.'],
+  ['bugbounty.info + katana','https://bugbounty.info/','Recon methodology, plus a crawler. <a href="https://github.com/projectdiscovery/katana" target="_blank" rel="noopener noreferrer">katana</a>'],
+  ['Web App Pentest Checklist','https://hunter-zone.github.io/checklist/Checklist/Web-App-Pentest-Checklist.html','Make sure you never skip a test.'],
+  ['HackerOne Reports','https://github.com/reddelexc/hackerone-reports','Learn from reports that got paid.'],
+  ['Bugcrowd University → HackerOne / Bugcrowd','https://www.bugcrowd.com/resources/levelup/bugcrowd-university/','Then pick a program and start hunting. <a href="https://www.hackerone.com/" target="_blank" rel="noopener noreferrer">HackerOne</a> · <a href="https://www.bugcrowd.com/" target="_blank" rel="noopener noreferrer">Bugcrowd</a>']
+ ],pf:'Keep a public list of the bugs you\'ve reported (with no sensitive details) and your write-ups of practice labs.',
+ lad:[
+  ['1','Hands-on',[['HTB CWES','https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist','h']],'A practical web exploitation exam.'],
+  ['2','Advanced',[['BSCP','https://portswigger.net/web-security/certification','h']],'From the makers of Burp, and respected by web hunters.']
+ ],jobs:'Bug Bounty Hunter, Application Security Engineer, Web Pentester',sec:'Anywhere. Programs pay for bugs, not certs, and certs help when you apply for AppSec jobs.'}
+];
+var TY={n:'neutral',v:'vendor',h:'hands-on'};
+function key(r){return 'srm-'+r.id;}
+function load(r){var n=r.steps.length+(r.pf?1:0),a;try{a=JSON.parse(localStorage.getItem(key(r))||'[]');}catch(e){a=[];}var o=[];for(var i=0;i<n;i++)o.push(!!a[i]);return o;}
+function save(r,a){try{localStorage.setItem(key(r),JSON.stringify(a));}catch(e){}}
+var shared=null; var m=location.hash.match(/^#progress-([a-z]+)-([01]+)$/);
+if(m) shared={id:m[1],bits:m[2]};
+
+var sec=document.getElementById('roadmaps'); if(!sec) return;
+var grid=sec.querySelector('.grid');
+var box=document.createElement('div'); box.className='srm'; box.id='sudochef-roadmaps';
+box.innerHTML='<div class="srm-kick">★ SUDOCHEF ROADMAPS</div>'+
+ '<h3>Pick a path. Check it off. Share your progress.</h3>'+
+ '<p class="srm-sub">Six step-by-step roadmaps built from resources in the Pantry, with certs ordered easiest to hardest. Your progress saves in this browser.</p>'+
+ '<div class="srm-note"><div><b>Heads up:</b> These roadmaps build foundational knowledge. Certs like OSCP and CPTS are usually for people with more hands-on experience, not beginners, so don\'t feel behind if you\'re not there yet.</div></div>'+
+ '<div class="quiz-cta"><div><b>Not sure where to start?</b> Answer 10 quick questions and get a track that fits you.</div><button type="button" class="quiz-open">Take the quiz →</button></div>';
+var pick=document.createElement('details'); pick.className='srm-pick'; pick.innerHTML='<summary><span>Choose your path</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></summary>'; box.appendChild(pick);
+var list=document.createElement('div'); list.className='srm-list'; pick.appendChild(list);
+var nv=document.createElement('p'); nv.className='srm-nvnote'; nv.innerHTML='<b>Cert tags:</b> <b>neutral</b> (CompTIA, ISC2, GIAC) teaches concepts that work anywhere and travels with you to any employer. <b>vendor</b> (Cisco, AWS, Microsoft) proves you know one company\'s products, which is great when the employer runs that gear. <b>hands-on</b> (HTB, TryHackMe, OffSec, TCM) means you hack or defend in a live lab instead of answering multiple choice.'; box.appendChild(nv);
+
+sec.insertBefore(box,grid);
+var lbl=document.createElement('div'); lbl.className='more-lbl'; lbl.textContent='MORE ROADMAPS FROM THE COMMUNITY'; sec.insertBefore(lbl,grid);
+
+RM.forEach(function(r){
+ var viewing=shared&&shared.id===r.id;
+ var st=load(r);
+ if(viewing){st=st.map(function(_,i){return shared.bits[i]==='1';});}
+ var d=document.createElement('details'); d.id='rm-'+r.id; if(viewing) d.open=true;
+ var total=st.length;
+ var html='<summary><span class="ic">'+r.ic+'</span><span class="tt">'+r.name+'<small>'+r.sub+'</small></span><span class="mini"><i></i></span><span class="pc"></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></summary><div class="srm-body">';
+ if(viewing) html+='<div class="srm-viewing">👀 You\'re viewing someone\'s shared progress.<button type="button" data-own>Start my own</button></div>';
+ html+='<div class="srm-bar"><span class="tr"><i></i></span><span class="lb"></span></div>';
+ if(r.id!=='base') html+='<div class="srm-note" style="margin:0 0 8px"><div>New? Finish <a href="#rm-base" data-goto="base" style="color:var(--accent2)">Before you start</a> first.</div></div>';
+ html+='<ol>';
+ r.steps.forEach(function(s,i){
+  var nm=s[0].replace(/ \+ .*| \/ .*| → .*/,''), rest=s[0].slice(nm.length);
+  html+='<li class="st"><input type="checkbox" aria-label="Done: '+s[0].replace(/"/g,'')+'"><div class="sx"><b class="k">'+String(i+1).padStart(2,'0')+'</b><a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+nm+'</a>'+rest+'<span>'+s[2]+'</span></div></li>';
+ });
+ if(r.pf) html+='<li class="st pf"><input type="checkbox" aria-label="Done: Build your portfolio"><div class="sx"><b class="k">'+String(r.steps.length+1).padStart(2,'0')+'</b><strong>Build your portfolio</strong><span>'+r.pf+'</span></div></li>';
+ html+='</ol>';
+ if(r.lad){
+  html+='<div class="srm-h">CERT LADDER · EASIEST → HARDEST</div><div class="lad">';
+  r.lad.forEach(function(L){
+   html+='<div class="rung'+(L[4]?' '+L[4]:'')+'"><div class="rh"><b>'+(L[0]==='★'?'★':'LEVEL '+L[0])+'</b>'+L[1]+'</div><div class="ce">';
+   L[2].forEach(function(c){html+='<a class="c" href="'+c[1]+'" target="_blank" rel="noopener noreferrer">'+c[0]+'<i class="'+c[2]+'">'+TY[c[2]]+'</i></a>';});
+   html+='</div>'+(L[3]?'<div class="rn">'+L[3]+'</div>':'')+'</div>';
+  });
+  html+='</div><div class="srm-meta"><div><b>JOBS THIS LEADS TO</b>'+r.jobs+'</div><div><b>WHERE THEY HIRE</b>'+r.sec+'</div></div>';
+  if(r.quote) html+='<div class="srm-quote">'+r.quote+'</div>';
+ }
+ html+='<div class="srm-share"><button type="button" class="pri" data-img>📸 Download progress image</button><button type="button" data-link>🔗 Copy progress link</button><span class="ok" hidden></span></div></div>';
+ d.innerHTML=html; list.appendChild(d);
+ var boxes=[].slice.call(d.querySelectorAll('li.st input'));
+ function paint(){
+  var n=st.filter(Boolean).length, p=Math.round(n/total*100);
+  boxes.forEach(function(b,i){b.checked=st[i];b.closest('li').classList.toggle('done',st[i]);});
+  d.querySelector('.srm-bar .tr i').style.width=p+'%';
+  d.querySelector('.srm-bar .lb').textContent=n+'/'+total+' · '+p+'%';
+  d.querySelector('.mini i').style.width=p+'%';
+  d.querySelector('summary .pc').textContent=n+'/'+total;
+ }
+ boxes.forEach(function(b,i){b.addEventListener('change',function(){if(viewing)return paint();st[i]=b.checked;save(r,st);paint();});});
+ var own=d.querySelector('[data-own]');
+ if(own) own.addEventListener('click',function(){viewing=false;st=load(r);d.querySelector('.srm-viewing').remove();history.replaceState(null,'',location.pathname+'#roadmaps');paint();});
+ var ok=d.querySelector('.ok');
+ function flash(t){ok.textContent=t;ok.hidden=false;setTimeout(function(){ok.hidden=true;},2500);}
+ d.querySelector('[data-link]').addEventListener('click',function(){
+  var url=location.origin+location.pathname+'#progress-'+r.id+'-'+st.map(function(x){return x?1:0;}).join('');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){flash('Link copied!');},function(){prompt('Copy this link:',url);});
+  else prompt('Copy this link:',url);
+ });
+ d.querySelector('[data-img]').addEventListener('click',function(){
+  var n=st.filter(Boolean).length,p=Math.round(n/total*100);
+  var c=document.createElement('canvas');c.width=1080;c.height=1080;var g=c.getContext('2d');
+  g.fillStyle='#140e17';g.fillRect(0,0,1080,1080);
+  g.strokeStyle='#33d6c6';g.lineWidth=6;g.strokeRect(40,40,1000,1000);
+  g.fillStyle='#33d6c6';g.font='700 34px "JetBrains Mono", monospace';g.fillText('THE CYBER PANTRY · SUDOCHEF ROADMAPS',90,140);
+  g.fillStyle='#f3e8ef';g.font='800 88px Syne, sans-serif';g.fillText(r.name.replace('Before you start: ',''),90,290);
+  g.fillStyle='#ff5c9e';g.font='800 220px Syne, sans-serif';g.fillText(p+'%',90,560);
+  g.fillStyle='#251c2c';g.fillRect(90,620,900,40);
+  var gr=g.createLinearGradient(90,0,990,0);gr.addColorStop(0,'#33d6c6');gr.addColorStop(1,'#ff5c9e');g.fillStyle=gr;g.fillRect(90,620,900*p/100,40);
+  g.fillStyle='#a493a0';g.font='400 40px sans-serif';g.fillText(n+' of '+total+' steps complete',90,740);
+  g.fillStyle='#f3e8ef';g.font='700 44px sans-serif';g.fillText('Start yours free → cyberpantry.org',90,960);
+  var a=document.createElement('a');a.download='cyber-pantry-'+r.id+'-progress.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+  flash('Image saved!');
+ });
+ paint();
+});
+list.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();var t=document.getElementById('rm-'+g.getAttribute('data-goto'));pick.open=true;t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});});
+if(shared){var t=document.getElementById('rm-'+shared.id);if(t){pick.open=true;}if(t)setTimeout(function(){t.scrollIntoView({block:'start'});},50);}
+/* ---- Career quiz (popout, one question at a time) ---- */
+var QZ=[
+ {q:'A friend says their account got hacked. What\'s your first instinct?',o:[
+  ['Figure out how they got in',{pt:2,bb:1}],
+  ['Lock everything down and check what else was touched',{soc:3,cloud:1}],
+  ['Find out who did it',{osint:3}],
+  ['Wonder whether the app itself had a flaw',{bb:3,ai:1,pt:1}]]},
+ {q:'Which workday sounds best?',o:[
+  ['Working alerts with a team',{soc:3}],
+  ['Securing systems in the cloud',{cloud:3}],
+  ['Digging through public info to answer a question',{osint:3}],
+  ['Testing a company for a week, then writing it up',{pt:3}],
+  ['Trying to trick an AI into breaking its rules',{ai:3}],
+  ['Hunting bugs on your own schedule',{bb:3}]]},
+ {q:'What do people usually come to you for?',o:[
+  ['Fixing things',{soc:2,cloud:1}],
+  ['Finding information',{osint:3}],
+  ['Building things',{cloud:2,ai:1}],
+  ['Finding loopholes',{pt:2,bb:2,ai:1}],
+  ['Explaining things',{soc:1,osint:1}]]},
+ {q:'What matters most in your next role?',o:[
+  ['Stability and benefits',{soc:2,cloud:1}],
+  ['Fast salary growth',{cloud:2,pt:1}],
+  ['Freedom and flexibility',{bb:3,osint:1}],
+  ['Protecting people',{osint:2,soc:1}],
+  ['Working on what\'s brand new',{ai:3,cloud:1}]]},
+ {q:'What\'s your background right now?',o:[
+  ['IT or help desk',{soc:2,cloud:2},'it'],
+  ['Coding or software',{bb:2,ai:2,cloud:1},'dev'],
+  ['Military, law enforcement, or journalism',{osint:2,soc:1},'mil'],
+  ['Healthcare, retail, or service',{soc:1,osint:1},'svc'],
+  ['Brand new to tech',{},'new']]},
+ {q:'When things go wrong, you\'re the one who…',o:[
+  ['Stays calm under pressure',{soc:2}],
+  ['Keeps digging long after others quit',{osint:2,bb:1}],
+  ['Gets creative without instructions',{pt:2,bb:1,ai:1}],
+  ['Learns the new tool overnight',{cloud:2,ai:1}]]},
+ {q:'How do you feel about writing reports?',o:[
+  ['I like it',{pt:2,osint:2}],
+  ['It\'s fine',{}],
+  ['Please no',{pt:-1,osint:-1}]]},
+ {q:'What\'s your timeline?',o:[
+  ['As soon as possible (within a year)',{soc:2,cloud:1},'fast'],
+  ['In the next 1–2 years',{},'mid'],
+  ['No set timeline, I\'m building long-term',{pt:1,ai:1},'long']]},
+ {q:'Why are you learning?',o:[
+  ['For fun, as a hobby',{bb:1,osint:1,ai:1},'hobby'],
+  ['To break into tech or cyber',{soc:1},'break'],
+  ['To switch from another tech role',{cloud:1,soc:1},'switch'],
+  ['To advance in my cyber career',{pt:1,ai:1,cloud:1},'advance']]},
+ {q:'How much time can you put in each week?',o:[
+  ['Under 5 hours',{},'t1'],
+  ['5–10 hours',{},'t2'],
+  ['10–20 hours',{},'t3'],
+  ['20+ hours',{},'t4']]}
+];
+var NM={soc:'SOC Analyst',cloud:'Cloud Security',ai:'AI Red Teaming',osint:'OSINT Investigator',pt:'Pentester',bb:'Bug Bounty'};
+var WHY={soc:'You like keeping things running and protecting people, and you stay steady when things go wrong. SOC is also the most common way into cyber.',
+ cloud:'You like building and learning new tools fast. Almost every company runs on the cloud now, and cloud security pays well.',
+ ai:'You want to work on what\'s brand new. AI security is one of the fastest-growing skills in the field.',
+ osint:'You like finding answers and you don\'t quit. OSINT work helps journalists, companies, and investigators.',
+ pt:'You think like an attacker and you get creative. Pentesters get paid to break in and explain how they did it.',
+ bb:'You want freedom and you love finding flaws. Bug bounty pays for results, on your own schedule.'};
+var ADV={
+ new:'You\'re brand new, so start with <b>Before you start</b>. Every path builds on it.',
+ it:'Your IT experience counts. Put it at the top of your résumé.',
+ dev:'Coding is a big head start. Most people in cyber wish they had it.',
+ mil:'If you have (or had) a clearance, government and defense roles value that a lot.',
+ svc:'Your people skills transfer. Talking to users and staying calm with customers is half of security work.',
+ hobby:'Since you\'re learning for fun, skip the cert ladder for now. The labs and challenges are the fun part.',
+ break:'To break in, aim for the Level 1 cert plus the portfolio step. Those two get you past HR.',
+ switch:'You\'re switching, not starting over. Go straight to the hands-on certs.',
+ advance:'You\'re past the basics. Look at the higher rungs of the ladder.',
+ fast:'On a fast timeline, SOC and cloud roles are the quickest ways in.',
+ t1:'At under 5 hours a week, do one step at a time. Slow and steady still gets you there.',
+ t2:'At 5–10 hours a week, expect a few weeks per step.',
+ t3:'At 10–20 hours a week, you can move through a roadmap in a few months.',
+ t4:'At 20+ hours a week, you can move fast. Build the portfolio as you go, not at the end.'};
+var ans=new Array(QZ.length).fill(null), qi=0;
+var ov=document.createElement('div'); ov.className='qz-ov'; ov.hidden=true;
+ov.innerHTML='<div class="qz" role="dialog" aria-modal="true" aria-labelledby="qz-q"><button type="button" class="qz-x" aria-label="Close quiz">✕</button><div class="qz-body"></div></div>';
+document.body.appendChild(ov);
+var bodyEl=ov.querySelector('.qz-body');
+function close(){ov.hidden=true;document.body.style.overflow='';}
+function open(){qi=0;ans=new Array(QZ.length).fill(null);ov.hidden=false;document.body.style.overflow='hidden';render();}
+ov.querySelector('.qz-x').addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov)close();});
+document.addEventListener('keydown',function(e){if(!ov.hidden&&e.key==='Escape')close();});
+box.querySelector('.quiz-open').addEventListener('click',open);
+function render(){
+ if(qi>=QZ.length) return result();
+ var Q=QZ[qi], h='<div class="qz-top"><span>QUESTION '+(qi+1)+' OF '+QZ.length+'</span><span class="qz-tr"><i style="width:'+Math.round(qi/QZ.length*100)+'%"></i></span></div><h4 id="qz-q">'+Q.q+'</h4><div class="qz-opts">';
+ Q.o.forEach(function(o,i){h+='<button type="button" class="qz-o'+(ans[qi]===i?' on':'')+'" data-i="'+i+'">'+o[0]+'</button>';});
+ h+='</div><div class="qz-nav"><button type="button" class="qz-b"'+(qi===0?' disabled':'')+'>← Back</button><button type="button" class="qz-f"'+(ans[qi]===null?' disabled':'')+'>'+(qi===QZ.length-1?'See my track →':'Next →')+'</button></div>';
+ bodyEl.innerHTML=h;
+ bodyEl.querySelectorAll('.qz-o').forEach(function(b){b.addEventListener('click',function(){ans[qi]=+b.getAttribute('data-i');qi++;render();});});
+ bodyEl.querySelector('.qz-b').addEventListener('click',function(){if(qi>0){qi--;render();}});
+ bodyEl.querySelector('.qz-f').addEventListener('click',function(){if(ans[qi]!==null){qi++;render();}});
+ var f=bodyEl.querySelector('.qz-o.on')||bodyEl.querySelector('.qz-o'); if(f) f.focus();
+}
+function result(){
+ var sc={soc:0,cloud:0,ai:0,osint:0,pt:0,bb:0}, why={}, flags=[];
+ ans.forEach(function(a,i){var o=QZ[i].o[a];Object.keys(o[1]).forEach(function(k){sc[k]+=o[1][k];if(o[1][k]>=2)(why[k]=why[k]||[]).push(o[0]);});if(o[2])flags.push(o[2]);});
+ var order=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];}), top=order[0], run=order[1];
+ var r=RM.filter(function(x){return x.id===({pt:'pt',bb:'bb'}[top]||top);})[0];
+ var first=r&&r.lad?r.lad[0][2][0]:null;
+ var hard=(top==='pt'||top==='bb'||top==='ai'), adv=[]; flags.forEach(function(f){if(f==='fast'&&hard)return;if(ADV[f])adv.push(ADV[f]);});
+ if(flags.indexOf('fast')>-1&&hard) adv.push('On a fast timeline: '+NM[top]+' usually isn\'t a first job. Many people start in a SOC or IT role, then move over while they keep learning.');
+ var h='<div class="qz-top"><span>YOUR TRACK</span><span class="qz-tr"><i style="width:100%"></i></span></div>'+
+  '<div class="qz-res"><div class="qz-kick">YOUR BEST MATCH</div><h4 id="qz-q">'+NM[top]+'</h4><p>'+WHY[top]+'</p>';
+ if(why[top]&&why[top].length) h+='<p class="qz-said"><b>You said:</b> '+why[top].map(function(x){return '"'+x+'"';}).join(', ')+'</p>';
+ h+='<div class="qz-run">Runner-up: <b>'+NM[run]+'</b></div>';
+ if(adv.length) h+='<div class="qz-h">ADVICE FOR YOU</div><ul>'+adv.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+ if(first) h+='<div class="qz-h">YOUR FIRST CERT TO AIM FOR</div><p><a href="'+first[1]+'" target="_blank" rel="noopener noreferrer">'+first[0]+'</a></p>';
+ h+='</div><div class="qz-nav"><button type="button" class="qz-b">← Back</button><span class="qz-end"><button type="button" class="qz-re">Retake</button><button type="button" class="qz-f" data-go="'+top+'">Open my roadmap →</button></span></div>';
+ bodyEl.innerHTML=h;
+ bodyEl.querySelector('.qz-b').addEventListener('click',function(){qi=QZ.length-1;render();});
+ bodyEl.querySelector('.qz-re').addEventListener('click',open);
+ bodyEl.querySelector('[data-go]').addEventListener('click',function(){close();var t=document.getElementById('rm-'+top);var b=document.getElementById('rm-base');pick.open=true;if(flags.indexOf('new')>-1&&b)b.open=true;t.open=true;(flags.indexOf('new')>-1&&b?b:t).scrollIntoView({behavior:'smooth',block:'start'});});
+ bodyEl.querySelector('.qz-f').focus();
+}
+})();
+
+/* ---- move HTB partner banner into Hands-On Labs, under the tip ---- */
+(function(){var f=document.querySelector('aside.featured[aria-label="Featured partner"]'),L=document.getElementById('labs');if(!f||!L)return;var g=L.querySelector('.grid');L.insertBefore(f,g);})();
 </script>
 
 
