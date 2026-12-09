@@ -375,7 +375,7 @@ body.searching #labs .featured{display:none}
     <p class="lead">I’ve rounded up tools worth trying, video tutorials worth watching, hands-on labs, and people worth following. Most resources are <b>free</b> (<i>unless stated otherwise</i>). Collected and curated from top cyber security communities and laid out step by step. Beginners: Start at the top and work your way down, then branch into a specialty when you’re ready. Cyber Veterans — take a look around.</p>
     <div class="meta">
       <a class="chip star" id="stars" href="https://github.com/commit-issues/cyber-pantry" target="_blank" rel="noopener noreferrer">⭐ Star on GitHub</a>
-      <span class="chip" id="ct-hero">350+ resources mostly free</span>
+      <span class="chip" id="ct-hero">350+ <i>(mostly)</i> resources free</span>
       <span class="chip">beginner → advanced</span>
       <span class="chip" id="ct-rev">last reviewed Dec 2026</span>
     </div>
@@ -936,7 +936,7 @@ q.addEventListener('input',run);
 var ROUND=Math.floor(total/10)*10+'+';
 shown.textContent=ROUND; document.getElementById('shownlbl').textContent='resources';
 document.getElementById('ct-sub').textContent=ROUND;
-document.getElementById('ct-hero').textContent=ROUND+' resources mostly free';
+document.getElementById('ct-hero').innerHTML=ROUND+' <i>(mostly)</i> resources free';
 /* last reviewed date: change it here once a month */
 var REVIEWED={short:'Dec 2026',long:'December 2026'};
 document.getElementById('ct-rev').textContent='last reviewed '+REVIEWED.short;
