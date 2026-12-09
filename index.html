@@ -312,6 +312,8 @@ body.searching .more-lbl{display:none}
 .qs-res .qs-d{color:var(--muted);margin-top:2px}
 .qs-why{font-family:var(--mono);font-size:11.5px;color:var(--accent2);margin-bottom:2px}
 .qs-go{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;background:none;color:var(--accent);padding:6px 0}
+.qs-end{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.qs-re{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border-radius:10px;padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--fg)}
 .quiz-open{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--accent);color:#fff;white-space:nowrap}
 .qz-ov{position:fixed;inset:0;z-index:1000;background:rgba(10,6,12,.72);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
 .qz{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--line));border-radius:18px;padding:22px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -1273,21 +1275,23 @@ if(shared){var t=document.getElementById('rm-'+shared.id);if(t){pick.open=true;}
   return list.filter(function(st){return !(freeOnly&&cost(st)==='paid');}).slice(0,3);
  }
  var STEPLBL=['Start here','Then','Next step'];
+ var RE='<button type="button" class="qs-re">Retake</button>';
  function render(){
   if(A.topic!=null&&!Q[0].o[A.topic][1]){
-   out.innerHTML='<div class="qs-hint">No problem. The 10-question Career match will point you to a track.</div><button type="button" class="qs-go" data-cm="1">Open Career match →</button>';return;}
+   out.innerHTML='<div class="qs-hint">No problem. The 10-question Career match will point you to a track.</div><div class="qs-end"><button type="button" class="qs-go" data-cm="1">Open Career match →</button>'+RE+'</div>';return;}
   if(['topic','lvl','fmt','cost'].some(function(k){return A[k]==null;})){out.innerHTML='<div class="qs-hint">Answer all 4 to see your picks.</div>';return;}
   var r=picks(), rm=Q[0].o[A.topic][2];
-  if(!r.length){out.innerHTML='<div class="qs-hint">Nothing matches yet. Try "Free + paid is fine".</div>';return;}
+  if(!r.length){out.innerHTML='<div class="qs-hint">Nothing matches yet. Try "Free + paid is fine".</div><div class="qs-end"><span></span>'+RE+'</div>';return;}
   out.innerHTML='<b>Your first 3 resources</b>'+r.map(function(st,i){
    var c=cost(st);
    return '<div class="qs-res"><div class="qs-why">'+STEPLBL[i]+(c!=='free'?' · '+CO[c]:'')+'</div><a class="qs-n" href="'+st.u+'" target="_blank" rel="noopener noreferrer">'+st.n+'</a><div class="qs-d">'+st.d+'</div></div>';
-  }).join('')+(rm?'<button type="button" class="qs-go" data-rm="'+rm+'">See the full roadmap →</button>':'');
+  }).join('')+'<div class="qs-end">'+(rm?'<button type="button" class="qs-go" data-rm="'+rm+'">See the full roadmap →</button>':'<span></span>')+RE+'</div>';
  }
  body.addEventListener('click',function(e){
   var b=e.target.closest('.qs-opt');
   if(b){var q=+b.getAttribute('data-q'),o=+b.getAttribute('data-o');A[Q[q].k]=o;
    [].forEach.call(body.querySelectorAll('.qs-opt[data-q="'+q+'"]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();return;}
+  if(e.target.closest('.qs-re')){A={};[].forEach.call(body.querySelectorAll('.qs-opt'),function(x){x.setAttribute('aria-pressed','false');});render();qs.scrollTop=0;var f=body.querySelector('.qs-opt');if(f)f.focus();return;}
   var g=e.target.closest('.qs-go'); if(!g) return;
   if(g.hasAttribute('data-cm')){show(false);document.querySelector('.duo .quiz-open').click();return;}
   show(false);
