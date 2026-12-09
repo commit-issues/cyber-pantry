@@ -65,7 +65,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 .donate b{color:var(--tip)}
 .donate .dbtn{flex:none;font-family:var(--display);font-weight:700;font-size:14px;color:#1b1420;background:var(--tip);border-radius:10px;padding:9px 16px;text-decoration:none;white-space:nowrap;transition:transform .15s}
 .donate .dbtn:hover{transform:translateY(-2px)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
 a.chip.star{text-decoration:none;color:var(--fg);border-color:var(--accent);transition:transform .15s}
 a.chip.star:hover{transform:translateY(-1px);background:var(--accent-soft)}
 .chip{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px}
@@ -110,6 +110,7 @@ section{padding-block:30px;border-top:1px solid var(--line);scroll-margin-top:90
 .card .tg.partner{color:#fff;background:var(--accent);border-color:var(--accent);font-weight:700}
 .card .bl a.cbtn{display:block;width:max-content;margin-top:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:13px;color:var(--fg);background:var(--line);border:1px solid var(--muted);border-radius:10px;padding:8px 14px;transition:transform .15s}
 .card .bl a.cbtn:hover{transform:translateY(-2px)}
+.card .tg.fp{color:var(--tip);border-color:var(--tip);font-weight:700}
 .card .tg.paid{color:#fff;background:var(--tip);border-color:var(--tip);font-weight:700}
 /* community CTA */
 .community .join{display:inline-block;margin-top:16px;font-family:var(--display);font-weight:700;font-size:15px;color:#fff;background:var(--accent);border-radius:12px;padding:13px 22px;text-decoration:none;transition:transform .15s,box-shadow .15s}
@@ -160,6 +161,7 @@ body.searching .viewall{display:none}
 @media (max-width:759px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 body:not(.searching) #sections section:not(.open) .card:nth-child(3){grid-column:1/-1}
+body:not(.searching) #creators.open .card:last-child:nth-child(odd){grid-column:1/-1}
 }
 .featured>div:first-child{flex:1 1 380px}
 .featured .btns{flex:0 1 auto}
@@ -263,10 +265,42 @@ body.searching .more-lbl{display:none}
 .srm details.srm-pick>summary{font-family:var(--display);font-size:18px;padding:14px 16px;justify-content:space-between}
 .srm details.srm-pick>summary .chev{color:var(--accent2)}
 .srm details.srm-pick[open]>summary .chev{transform:rotate(90deg)}
+.rm-open{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-family:var(--display);font-size:18px;font-weight:700;cursor:pointer;color:var(--fg);background:var(--surface-2);border:1px solid color-mix(in srgb,var(--accent2) 55%,var(--line));border-radius:12px;padding:14px 16px}
+.rm-open .chev{color:var(--accent2)}
+.qz.rm-pop{width:min(720px,100%);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.rm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.rm-head h3{font-family:var(--display);font-size:20px;margin:0}
+.rm-pop .rm-x{position:static}
+.srm.rm-body{flex:1 1 auto;min-height:0;overflow:auto;border:0;box-shadow:none;margin:0;border-radius:0;padding:6px 8px 12px;background:transparent}
+.rm-pop details.srm-pick{border:0;margin:0;background:transparent}
+.rm-pop details.srm-pick>summary{display:none}
 .srm-list{padding:0 10px 12px}
 .srm-nvnote{font-size:12px;color:var(--muted);margin:14px 2px 0;line-height:1.5}
 .srm-nvnote b{color:var(--fg);font-weight:600}
 .quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:12px;padding:12px 14px;margin:0 0 4px;font-size:14px}
+/* Quick start + Career match, side by side (stacked on phones), collapsed by default */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 4px}
+@media (max-width:699px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo-box{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.duo-box:hover{border-color:color-mix(in srgb,var(--accent2) 50%,var(--line))}
+.duo-btn{margin-top:auto}
+.duo-s{margin-bottom:12px}
+.duo-lbl{display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent2)}
+.duo-t{display:block;font-family:var(--display);font-size:17px;font-weight:700;margin:2px 0}
+.duo-s{display:block;color:var(--muted);font-size:13.5px}
+.qs-body{padding:4px 8px 8px}
+.duo-btn.qs-start{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:1px solid var(--accent);border-radius:10px;padding:9px 14px;background:transparent;color:var(--accent);white-space:nowrap}
+.qs-q{font-size:13.5px;font-weight:700;margin:12px 0 6px}
+.qs-opts{display:flex;flex-wrap:wrap;gap:6px}
+.qs-opt{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 12px;min-height:34px}
+.qs-opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.qs-out{margin-top:14px;font-size:13.5px}
+.qs-hint{color:var(--muted)}
+.qs-res{border-top:1px solid var(--line);padding:10px 0}
+.qs-res a.qs-n{font-weight:700;color:var(--fg)}
+.qs-res .qs-d{color:var(--muted);margin-top:2px}
+.qs-why{font-family:var(--mono);font-size:11.5px;color:var(--accent2);margin-bottom:2px}
+.qs-go{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;background:none;color:var(--accent);padding:6px 0}
 .quiz-open{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--accent);color:#fff;white-space:nowrap}
 .qz-ov{position:fixed;inset:0;z-index:1000;background:rgba(10,6,12,.72);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
 .qz{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--line));border-radius:18px;padding:22px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -327,12 +361,12 @@ body.searching #labs .featured{display:none}
     <div class="kicker">A Resource Library · by SudoChef</div>
     <h1>The Cyber <em>Pantry</em></h1>
     <p class="sub"><span id="ct-sub">350+</span> vetted resources and <span style="white-space:nowrap">step-by-step</span> roadmaps for cybersecurity, OSINT, and coding.</p>
-    <p class="lead">I’ve rounded up tools worth trying, video tutorials worth watching, hands-on labs, and people worth following. Most resources are free, and I flag the ones that cost money. New here? Pick a roadmap and take the first step. Already in tech? Search for the skill you want to sharpen or find a specialty to dig into.</p>
+    <p class="lead">I’ve rounded up tools worth trying, video tutorials worth watching, hands-on labs, and people worth following. Most resources are <b>free</b> (<i>unless stated otherwise</i>). Collected and curated from top cyber security communities and laid out step by step. Beginners: Start at the top and work your way down, then branch into a specialty when you’re ready. Cyber Veterans — take a look around.</p>
     <div class="meta">
       <a class="chip star" id="stars" href="https://github.com/commit-issues/cyber-pantry" target="_blank" rel="noopener noreferrer">⭐ Star on GitHub</a>
       <span class="chip" id="ct-hero">350+ resources mostly free</span>
       <span class="chip">beginner → advanced</span>
-      <span class="chip">last reviewed Nov 2026</span>
+      <span class="chip" id="ct-rev">last reviewed Dec 2026</span>
     </div>
     <div class="donate">
       <p class="dshort">☕ Help me keep building to make tech accessible to everyone, equally!</p>
@@ -380,7 +414,7 @@ body.searching #labs .featured{display:none}
 <footer class="wrap">
   <p><b>The Cyber Pantry</b> — a resource library by <b>SudoChef</b>, helping women level up in cybersecurity. Clicking a card opens the resource in a new tab. Found something dead or missing, or have one to add? <a href="https://ig.me/m/sudochef" target="_blank" rel="noopener noreferrer">DM @sudochef on Instagram</a> and it'll be reviewed before it goes in.</p>
   <p style="margin-top:10px">&copy; 2026 SudoChef &middot; Personal use only &mdash; see the <a href="https://github.com/commit-issues/cyber-pantry/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">license</a>. Want to reuse something? <a href="https://ig.me/m/sudochef" target="_blank" rel="noopener noreferrer">Ask first</a>.</p>
-  <p style="margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--muted)" id="ct-foot">free resources · vetted November 2026</p>
+  <p style="margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--muted)" id="ct-foot">free resources · vetted December 2026</p>
 </footer>
 
 <script>
@@ -408,454 +442,413 @@ body.searching #labs .featured{display:none}
 
 /* ---- data ---- */
 var DATA=[
- {id:"roadmaps",num:"01",lbl:"ORIENT",lc:"orient",title:"Roadmaps & Study Plans",
-  intro:"Tech is huge. These maps show the terrain so you can pick a direction instead of wandering.",
+{id:"roadmaps",num:"01",lbl:"ORIENT",lc:"orient",title:"Roadmaps & Study Plans",intro:"Tech is huge. These maps show the terrain so you can pick a direction instead of wandering.",
   items:[
-   ["roadmap.sh — Cybersecurity","https://roadmap.sh/cyber-security","The visual step-by-step cyber roadmap.","roadmap","","pop"],
-   ["Paul Jerimy Cert Roadmap","https://pauljerimy.com/security-certification-roadmap/","Every security cert, mapped by domain & level.","certs"],
-   ["dragkob Cert Roadmap","https://dragkob.com/security-certification-roadmap","Alternative, regularly updated cert map.","certs"],
-   ["Book of Secret Knowledge","https://github.com/trimstray/the-book-of-secret-knowledge","Massive list of tools, cheatsheets & manuals.","mega list","","gem"],
-   ["Hacker Roadmap","https://github.com/Hacking-Notes/Hacker-Roadmap","Detailed plan toward pentesting proficiency.","roadmap"],
-   ["TryHackMe Roadmap","https://github.com/uttambodara/TryHackMeRoadmap","An ordered path through THM rooms.","roadmap"],
-   ["90 Days of CyberSecurity","https://github.com/farhanashrafdev/90DaysOfCyberSecurity","A 90-day daily study plan.","study plan"],
-   ["Tools of the Trade","https://github.com/cjbarber/ToolsOfTheTrade","Curated SaaS & tools for builders.","mega list"],
-   ["DFIRmadness 5 Pillars","https://github.com/DFIRmadness/5pillars","How to become a security pro, with free resources.","guide"],
-   ["AppSecExplained","https://appsecexplained.gitbook.io/appsecexplained","Start-here wiki for application security.","appsec"],
-   ["Beginner Bug Bounty","https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters","Nahamsec's starter pack for bug bounty.","bug bounty"],
-   ["OSSU Computer Science","https://github.com/ossu/computer-science","A free self-taught CS degree path.","cs"],
-   ["learn-anything.xyz","https://learn-anything.xyz/","Community learning maps for any topic.","meta"],
-   ["awesome-pentest","https://github.com/enaqx/awesome-pentest","Curated master list of pentest resources.","mega list"],
-   ["awesome-osint","https://github.com/jivoi/awesome-osint","Curated master list of OSINT resources.","mega list"],
-   ["awesome-incident-response","https://github.com/meirwah/awesome-incident-response","Curated DFIR & IR tools and resources.","mega list"],
-   ["awesome-ctf","https://github.com/apsdehal/awesome-ctf","Curated CTF frameworks, tools & wargames.","mega list"],
-   ["CISA Cyber Career Pathways","https://niccs.cisa.gov/tools/cyber-career-pathways-tool","Map security roles, skills & how they connect.","careers","","rec"]
+   {"n": "roadmap.sh — Cybersecurity", "u": "https://roadmap.sh/cyber-security", "d": "The visual step-by-step cyber roadmap.", "tag": "roadmap", "pick": "pop", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "Paul Jerimy Cert Roadmap", "u": "https://pauljerimy.com/security-certification-roadmap/", "d": "Every security cert, mapped by domain & level.", "tag": "certs", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps, certs"},
+   {"n": "dragkob Cert Roadmap", "u": "https://dragkob.com/security-certification-roadmap", "d": "Alternative, regularly updated cert map.", "tag": "certs", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps, certs"},
+   {"n": "Book of Secret Knowledge", "u": "https://github.com/trimstray/the-book-of-secret-knowledge", "d": "Massive list of tools, cheatsheets & manuals.", "tag": "mega list", "pick": "gem", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "Hacker Roadmap", "u": "https://github.com/Hacking-Notes/Hacker-Roadmap", "d": "Detailed plan toward pentesting proficiency.", "tag": "roadmap", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "TryHackMe Roadmap", "u": "https://github.com/uttambodara/TryHackMeRoadmap", "d": "An ordered path through THM rooms.", "tag": "roadmap", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "90 Days of CyberSecurity", "u": "https://github.com/farhanashrafdev/90DaysOfCyberSecurity", "d": "A 90-day daily study plan.", "tag": "study plan", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "Tools of the Trade", "u": "https://github.com/cjbarber/ToolsOfTheTrade", "d": "Curated SaaS & tools for builders.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "DFIRmadness 5 Pillars", "u": "https://github.com/DFIRmadness/5pillars", "d": "How to become a security pro, with free resources.", "tag": "guide", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "AppSecExplained", "u": "https://appsecexplained.gitbook.io/appsecexplained", "d": "Start-here wiki for application security.", "tag": "appsec", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps, web"},
+   {"n": "Beginner Bug Bounty", "u": "https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters", "d": "Nahamsec's starter pack for bug bounty.", "tag": "bug bounty", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps, web"},
+   {"n": "OSSU Computer Science", "u": "https://github.com/ossu/computer-science", "d": "A free self-taught CS degree path.", "tag": "cs", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "learn-anything.xyz", "u": "https://learn-anything.xyz/", "d": "Community learning maps for any topic.", "tag": "meta", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "awesome-pentest", "u": "https://github.com/enaqx/awesome-pentest", "d": "Curated master list of pentest resources.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "awesome-osint", "u": "https://github.com/jivoi/awesome-osint", "d": "Curated master list of OSINT resources.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "awesome-incident-response", "u": "https://github.com/meirwah/awesome-incident-response", "d": "Curated DFIR & IR tools and resources.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "awesome-ctf", "u": "https://github.com/apsdehal/awesome-ctf", "d": "Curated CTF frameworks, tools & wargames.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps"},
+   {"n": "CISA Cyber Career Pathways", "u": "https://niccs.cisa.gov/tools/cyber-career-pathways-tool", "d": "Map security roles, skills & how they connect.", "tag": "careers", "pick": "rec", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "roadmaps, careers"}
   ]},
-
- {id:"foundations",num:"02",lbl:"START HERE",title:"Foundations — Code, Linux & Networking",
-  intro:"You can't secure what you don't understand. Get comfortable with a language, the Linux command line, and how networks move data before anything else.",
-  tip:"New to all of it? Do CS50x or freeCodeCamp alongside the Linux + networking basics. One project beats ten tutorials — build something small.",
+{id:"foundations",num:"02",lbl:"START HERE",title:"Foundations — Code, Linux & Networking",intro:"You can't secure what you don't understand. Get comfortable with a language, the Linux command line, and how networks move data before anything else.",tip:"New to all of it? Do CS50x or freeCodeCamp alongside the Linux + networking basics. One project beats ten tutorials — build something small.",
   items:[
-   ["freeCodeCamp","https://www.freecodecamp.org/","Full free curriculum: web dev, Python, data, more.","web dev","","pop"],
-   ["Harvard CS50x","https://pll.harvard.edu/course/cs50-introduction-computer-science","The legendary intro to computer science.","cs intro","","rec"],
-   ["CS50P — Python","https://cs50.harvard.edu/python/","Harvard's intro to programming with Python.","python"],
-   ["Codecademy","https://www.codecademy.com/","Interactive lessons (free tier) across languages.","interactive"],
-   ["learnpython.org","https://www.learnpython.org/","In-browser Python from beginner to advanced.","python"],
-   ["learn-c.org","https://www.learn-c.org/","Same format, for C.","c lang"],
-   ["Automate the Boring Stuff","https://automatetheboringstuff.com/","Practical Python for real-world automation (3rd ed).","python"],
-   ["MDN Web Docs","https://developer.mozilla.org/","The reference for HTML, CSS & JavaScript.","web ref"],
-   ["W3Schools","https://www.w3schools.com/","Quick tutorials & references for web languages.","web ref"],
-   ["JavaScript Tutorial","https://www.javascripttutorial.net/javascript-dom/","Clear JS + DOM walkthroughs.","javascript"],
-   ["Codédex","https://www.codedex.io/","Game-like way to learn to code.","interactive"],
-   ["CodinGame","https://www.codingame.com/start/","Learn by solving coding puzzles.","practice"],
-   ["GoalKicker Books","https://books.goalkicker.com/","Free programming notes-for-pros PDFs.","books"],
-   ["Free Programming Books","https://ebookfoundation.github.io/free-programming-books/","Huge index of free dev books & courses.","books"],
-   ["Advanced Bash Scripting","https://tldp.org/LDP/abs/html/","The deep reference for Bash scripting.","bash"],
-   ["Linux Journey","https://linuxjourney.com/","Friendly, structured intro to Linux.","linux"],
-   ["GfG Linux Cheat Sheet","https://www.geeksforgeeks.org/linux-commands-cheat-sheet/","Beginner→advanced Linux command reference.","linux"],
-   ["DigitalOcean: grep","https://www.digitalocean.com/community/tutorials/grep-command-in-linux-unix","One of many great free Linux/sysadmin tutorials.","linux"],
-   ["nand2tetris","https://www.nand2tetris.org/","Build a computer from NAND gates up.","cs deep"],
-   ["MIT OpenCourseWare","https://ocw.mit.edu/","Free MIT course materials, all subjects.","courses"],
-   ["Ximera (OSU)","https://ximera.osu.edu/","Free interactive math foundations.","math"],
-   ["Helsinki Python MOOC","https://programming-25.mooc.fi/","Uni-grade free Python course.","python"],
-   ["What is Git made of?","https://zserge.com/posts/git/","Understand Git by building a tiny one.","git"],
-   ["GitGud","https://gitmastery.me/","Learn Git through interactive challenges.","git"],
-   ["Computer Networks: A Systems Approach","https://book.systemsapproach.org/","Free, full networking textbook.","networking"],
-   ["Network Security: A Systems Approach","https://security.systemsapproach.org/","Free companion book on network security.","networking"],
-   ["HelloSilicon","https://github.com/below/HelloSilicon","Intro to ARM64 assembly.","asm"],
-   ["SQLBolt","https://sqlbolt.com/","Learn SQL with interactive exercises.","sql"],
-   ["LeetCode","https://leetcode.com/","Coding-interview & algorithm practice.","practice"],
-   ["HackerRank","https://www.hackerrank.com/","Skills practice & challenges.","practice"],
-   ["CodeChef","https://www.codechef.com/","Competitive programming practice.","practice"],
-   ["Linux Upskill Challenge","https://linuxupskillchallenge.org/","Free month-long hands-on Linux sysadmin course.","linux"],
-   ["Cisco Networking Basics","https://www.netacad.com/courses/networking/networking-basics","Free beginner networking course from Cisco.","networking"],
-   ["Practical Networking","https://www.practicalnetworking.net/","Clear, free networking tutorials from the ground up.","networking"],
-   ["Ben Eater","https://eater.net/","Build networks & computers from scratch (video).","networking"],
-   ["Simplilearn SkillUp","https://www.simplilearn.com/skillup-free-online-courses","Free courses in networking, cyber, cloud & more.","courses"],
-   ["ExplainShell","https://explainshell.com/","Breaks down any shell command, flag by flag.","linux"],
-   ["tldr pages","https://tldr.sh/","Community-made simplified man pages.","linux"],
-   ["Cisco Packet Tracer","https://www.netacad.com/courses/packet-tracer","Free network simulator to build & test topologies.","networking"],
-   ["GNS3","https://www.gns3.com/","Free network emulation for realistic labs.","networking"],
-   ["Protocol Explorer", "https://protocol-explorer-alpha.vercel.app/", "Interactive animated lessons on how DNS, TCP, TLS and more actually work.", "networking","","gem"],
-   ["QuickRef.ME", "https://quickref.me/", "Quick-reference cheat sheets for languages and dev tools.", "cheatsheet"]
+   {"n": "freeCodeCamp", "u": "https://www.freecodecamp.org/", "d": "Full free curriculum: web dev, Python, data, more.", "tag": "web dev", "pick": "pop", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "Harvard CS50x", "u": "https://pll.harvard.edu/course/cs50-introduction-computer-science", "d": "The legendary intro to computer science.", "tag": "cs intro", "pick": "rec", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations"},
+   {"n": "CS50P — Python", "u": "https://cs50.harvard.edu/python/", "d": "Harvard's intro to programming with Python.", "tag": "python", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "Codecademy", "u": "https://www.codecademy.com/", "d": "Interactive lessons (free tier) across languages.", "tag": "interactive", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "foundations"},
+   {"n": "learnpython.org", "u": "https://www.learnpython.org/", "d": "In-browser Python from beginner to advanced.", "tag": "python", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "learn-c.org", "u": "https://www.learn-c.org/", "d": "Same format, for C.", "tag": "c lang", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "Automate the Boring Stuff", "u": "https://automatetheboringstuff.com/", "d": "Practical Python for real-world automation (3rd ed).", "tag": "python", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "MDN Web Docs", "u": "https://developer.mozilla.org/", "d": "The reference for HTML, CSS & JavaScript.", "tag": "web ref", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "foundations"},
+   {"n": "W3Schools", "u": "https://www.w3schools.com/", "d": "Quick tutorials & references for web languages.", "tag": "web ref", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "foundations"},
+   {"n": "JavaScript Tutorial", "u": "https://www.javascripttutorial.net/javascript-dom/", "d": "Clear JS + DOM walkthroughs.", "tag": "javascript", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "Codédex", "u": "https://www.codedex.io/", "d": "Game-like way to learn to code.", "tag": "interactive", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "foundations"},
+   {"n": "CodinGame", "u": "https://www.codingame.com/start/", "d": "Learn by solving coding puzzles.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "foundations"},
+   {"n": "GoalKicker Books", "u": "https://books.goalkicker.com/", "d": "Free programming notes-for-pros PDFs.", "tag": "books", "cost": "free", "fmt": "book", "lvl": "beginner", "top": "foundations"},
+   {"n": "Free Programming Books", "u": "https://ebookfoundation.github.io/free-programming-books/", "d": "Huge index of free dev books & courses.", "tag": "books", "cost": "free", "fmt": "book", "lvl": "beginner", "top": "foundations"},
+   {"n": "Advanced Bash Scripting", "u": "https://tldp.org/LDP/abs/html/", "d": "The deep reference for Bash scripting.", "tag": "bash", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "Linux Journey", "u": "https://linuxjourney.com/", "d": "Friendly, structured intro to Linux.", "tag": "linux", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "GfG Linux Cheat Sheet", "u": "https://www.geeksforgeeks.org/linux-commands-cheat-sheet/", "d": "Beginner→advanced Linux command reference.", "tag": "linux", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "DigitalOcean: grep", "u": "https://www.digitalocean.com/community/tutorials/grep-command-in-linux-unix", "d": "One of many great free Linux/sysadmin tutorials.", "tag": "linux", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "nand2tetris", "u": "https://www.nand2tetris.org/", "d": "Build a computer from NAND gates up.", "tag": "cs deep", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations"},
+   {"n": "MIT OpenCourseWare", "u": "https://ocw.mit.edu/", "d": "Free MIT course materials, all subjects.", "tag": "courses", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations"},
+   {"n": "Ximera (OSU)", "u": "https://ximera.osu.edu/", "d": "Free interactive math foundations.", "tag": "math", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "Helsinki Python MOOC", "u": "https://programming-25.mooc.fi/", "d": "Uni-grade free Python course.", "tag": "python", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "What is Git made of?", "u": "https://zserge.com/posts/git/", "d": "Understand Git by building a tiny one.", "tag": "git", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "GitGud", "u": "https://gitmastery.me/", "d": "Learn Git through interactive challenges.", "tag": "git", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "Computer Networks: A Systems Approach", "u": "https://book.systemsapproach.org/", "d": "Free, full networking textbook.", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "Network Security: A Systems Approach", "u": "https://security.systemsapproach.org/", "d": "Free companion book on network security.", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "HelloSilicon", "u": "https://github.com/below/HelloSilicon", "d": "Intro to ARM64 assembly.", "tag": "asm", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, reverse engineering"},
+   {"n": "SQLBolt", "u": "https://sqlbolt.com/", "d": "Learn SQL with interactive exercises.", "tag": "sql", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, programming"},
+   {"n": "LeetCode", "u": "https://leetcode.com/", "d": "Coding-interview & algorithm practice.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "foundations"},
+   {"n": "HackerRank", "u": "https://www.hackerrank.com/", "d": "Skills practice & challenges.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "foundations"},
+   {"n": "CodeChef", "u": "https://www.codechef.com/", "d": "Competitive programming practice.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "foundations"},
+   {"n": "Linux Upskill Challenge", "u": "https://linuxupskillchallenge.org/", "d": "Free month-long hands-on Linux sysadmin course.", "tag": "linux", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "Cisco Networking Basics", "u": "https://www.netacad.com/courses/networking/networking-basics", "d": "Free beginner networking course from Cisco.", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "Practical Networking", "u": "https://www.practicalnetworking.net/", "d": "Clear, free networking tutorials from the ground up.", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "Ben Eater", "u": "https://eater.net/", "d": "Build networks & computers from scratch (video).", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "Simplilearn SkillUp", "u": "https://www.simplilearn.com/skillup-free-online-courses", "d": "Free courses in networking, cyber, cloud & more.", "tag": "courses", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations"},
+   {"n": "ExplainShell", "u": "https://explainshell.com/", "d": "Breaks down any shell command, flag by flag.", "tag": "linux", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "tldr pages", "u": "https://tldr.sh/", "d": "Community-made simplified man pages.", "tag": "linux", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, linux"},
+   {"n": "Cisco Packet Tracer", "u": "https://www.netacad.com/courses/packet-tracer", "d": "Free network simulator to build & test topologies.", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "GNS3", "u": "https://www.gns3.com/", "d": "Free network emulation for realistic labs.", "tag": "networking", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "Protocol Explorer", "u": "https://protocol-explorer-alpha.vercel.app/", "d": "Interactive animated lessons on how DNS, TCP, TLS and more actually work.", "tag": "networking", "pick": "gem", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "foundations, networking"},
+   {"n": "QuickRef.ME", "u": "https://quickref.me/", "d": "Quick-reference cheat sheets for languages and dev tools.", "tag": "cheatsheet", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "foundations"}
   ]},
-
- {id:"labs",num:"03",lbl:"PRACTICE",title:"Hands-On Platforms & Labs",
-  intro:"Reading isn't hacking. These give you safe, legal targets to actually break things on.",
-  tip:"Only ever test on these platforms or your own lab. Unauthorized access to systems you don't own is a crime, full stop.",
+{id:"labs",num:"03",lbl:"PRACTICE",title:"Hands-On Platforms & Labs",intro:"Reading isn't hacking. These give you safe, legal targets to actually break things on.",tip:"Only ever test on these platforms or your own lab. Unauthorized access to systems you don't own is a crime, full stop.",
   items:[
-   ["Hack The Box","https://www.hackthebox.com/","Machines & challenges, easy to elite.","labs","","rec"],
-   ["HTB Academy","https://academy.hackthebox.com/","Guided security modules (free tier).","course"],
-   ["HTB: Learn to Hack Bible","https://www.hackthebox.com/blog/learn-to-hack-beginners-bible","Step-by-step beginner guide from HTB.","guide"],
-   ["TryHackMe","https://tryhackme.com/","Guided, beginner-friendly hands-on rooms.","labs","","pop"],
-   ["TryHackMe — Free Path","https://tryhackme.com/hacktivities","Filter to the free learning content.","labs"],
-   ["pwn.college","https://pwn.college/","Free university-style offensive security course.","course","","gem"],
-   ["OverTheWire","https://overthewire.org/wargames/","Classic Linux/security wargames (start: Bandit).","wargames"],
-   ["PortSwigger Web Academy","https://portswigger.net/web-security","The gold standard for learning web hacking — free.","web"],
-   ["Hacksplaining","https://www.hacksplaining.com/lessons","Interactive lessons on common vulns.","web"],
-   ["picoCTF","https://picoctf.org/","Beginner CTF challenges & practice gym.","ctf"],
-   ["Root Me","https://www.root-me.org/","Hundreds of hacking challenges.","challenges"],
-   ["HackThisSite","https://www.hackthissite.org/","Long-running free hacking challenge site.","challenges"],
-   ["SmashTheStack","https://www.smashthestack.org/","Wargames focused on exploitation.","wargames"],
-   ["exploit.education","https://exploit.education/","VMs & challenges for exploit basics.","exploitation"],
-   ["PentesterLab","https://pentesterlab.com/","Hands-on web security exercises (free set).","web"],
-   ["RangeForce Community","https://www.rangeforce.com/","Free hands-on blue/red skill labs.","labs"],
-   ["HackXpert Labs","https://labs.hackxpert.com/","Free web security training labs.","web"],
-   ["Backdoors & Breaches","https://play.backdoorsandbreaches.com/","Incident-response card game, online & free.","blue team"],
-   ["VulNyx","https://vulnyx.com/","Vulnerable machines to practice on.","labs"],
-   ["pwnable.kr","https://pwnable.kr/","Fun binary-exploitation challenges.","pwn"],
-   ["ginandjuice.shop","https://ginandjuice.shop/","A deliberately vulnerable practice shop.","web"],
-   ["SANS Holiday Hack","https://www.sans.org/cyber-ranges/holiday-hack-challenge","Free, high-quality annual challenge.","ctf"],
-   ["capsulecorp-pentest","https://github.com/r3dy/capsulecorp-pentest","Build a free internal pentest lab.","lab build"],
-   ["CTFtime","https://ctftime.org/","Find upcoming CTF competitions.","ctf"],
-   ["WeChall","https://www.wechall.net/active_sites","Directory of active challenge sites.","directory"],
-   ["OWASP Juice Shop","https://owasp.org/www-project-juice-shop/","The most modern vulnerable web app to hack.","web"],
-   ["OWASP WebGoat","https://owasp.org/www-project-webgoat/","Deliberately insecure app to learn AppSec.","web"],
-   ["DVWA","https://github.com/digininja/DVWA","Damn Vulnerable Web Application.","web"],
-   ["VulnHub","https://www.vulnhub.com/","Downloadable vulnerable VMs to hack offline.","labs"],
-   ["Metasploitable","https://docs.rapid7.com/metasploit/metasploitable-2/","The classic intentionally-vulnerable VM.","labs"],
-   ["Hacker101","https://www.hacker101.com/","HackerOne's free bug bounty course + CTF.","course"],
-   ["Metasploit Unleashed","https://www.offsec.com/metasploit-unleashed/","OffSec's free Metasploit course.","course"],
-   ["CTF101","https://ctf101.org/","Learn the categories of CTF challenges.","guide"],
-   ["Bugcrowd University","https://www.bugcrowd.com/resources/levelup/bugcrowd-university/","Free bug bounty training.","course"],
-   ["OffSec Proving Grounds Play","https://www.offsec.com/labs/play/","Free in-browser pentest labs — 50+ machines, 3 hrs/day.","labs"],
-   ["HackMyVM","https://hackmyvm.eu/","Free community vulnerable VMs to download & root.","labs"]
+   {"n": "Hack The Box", "u": "https://www.hackthebox.com/", "d": "Machines & challenges, easy to elite.", "tag": "labs", "pick": "rec", "cost": "freepaid", "fmt": "lab", "lvl": "intermediate", "top": "labs"},
+   {"n": "HTB Academy", "u": "https://academy.hackthebox.com/", "d": "Guided security modules (free tier).", "tag": "course", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "labs"},
+   {"n": "HTB: Learn to Hack Bible", "u": "https://www.hackthebox.com/blog/learn-to-hack-beginners-bible", "d": "Step-by-step beginner guide from HTB.", "tag": "guide", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "labs"},
+   {"n": "TryHackMe", "u": "https://tryhackme.com/", "d": "Guided, beginner-friendly hands-on rooms.", "tag": "labs", "pick": "pop", "cost": "freepaid", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "TryHackMe — Free Path", "u": "https://tryhackme.com/hacktivities", "d": "Filter to the free learning content.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "pwn.college", "u": "https://pwn.college/", "d": "Free university-style offensive security course.", "tag": "course", "pick": "gem", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "labs"},
+   {"n": "OverTheWire", "u": "https://overthewire.org/wargames/", "d": "Classic Linux/security wargames (start: Bandit).", "tag": "wargames", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "PortSwigger Web Academy", "u": "https://portswigger.net/web-security", "d": "The gold standard for learning web hacking — free.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "Hacksplaining", "u": "https://www.hacksplaining.com/lessons", "d": "Interactive lessons on common vulns.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "picoCTF", "u": "https://picoctf.org/", "d": "Beginner CTF challenges & practice gym.", "tag": "ctf", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "Root Me", "u": "https://www.root-me.org/", "d": "Hundreds of hacking challenges.", "tag": "challenges", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "HackThisSite", "u": "https://www.hackthissite.org/", "d": "Long-running free hacking challenge site.", "tag": "challenges", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "SmashTheStack", "u": "https://www.smashthestack.org/", "d": "Wargames focused on exploitation.", "tag": "wargames", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "exploit.education", "u": "https://exploit.education/", "d": "VMs & challenges for exploit basics.", "tag": "exploitation", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, exploitation"},
+   {"n": "PentesterLab", "u": "https://pentesterlab.com/", "d": "Hands-on web security exercises (free set).", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "RangeForce Community", "u": "https://www.rangeforce.com/", "d": "Free hands-on blue/red skill labs.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "HackXpert Labs", "u": "https://labs.hackxpert.com/", "d": "Free web security training labs.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "Backdoors & Breaches", "u": "https://play.backdoorsandbreaches.com/", "d": "Incident-response card game, online & free.", "tag": "blue team", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, detection"},
+   {"n": "VulNyx", "u": "https://vulnyx.com/", "d": "Vulnerable machines to practice on.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "pwnable.kr", "u": "https://pwnable.kr/", "d": "Fun binary-exploitation challenges.", "tag": "pwn", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "ginandjuice.shop", "u": "https://ginandjuice.shop/", "d": "A deliberately vulnerable practice shop.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "SANS Holiday Hack", "u": "https://www.sans.org/cyber-ranges/holiday-hack-challenge", "d": "Free, high-quality annual challenge.", "tag": "ctf", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "capsulecorp-pentest", "u": "https://github.com/r3dy/capsulecorp-pentest", "d": "Build a free internal pentest lab.", "tag": "lab build", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "CTFtime", "u": "https://ctftime.org/", "d": "Find upcoming CTF competitions.", "tag": "ctf", "cost": "free", "fmt": "ctf", "lvl": "beginner", "top": "labs"},
+   {"n": "WeChall", "u": "https://www.wechall.net/active_sites", "d": "Directory of active challenge sites.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "labs"},
+   {"n": "OWASP Juice Shop", "u": "https://owasp.org/www-project-juice-shop/", "d": "The most modern vulnerable web app to hack.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "OWASP WebGoat", "u": "https://owasp.org/www-project-webgoat/", "d": "Deliberately insecure app to learn AppSec.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "DVWA", "u": "https://github.com/digininja/DVWA", "d": "Damn Vulnerable Web Application.", "tag": "web", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs, web"},
+   {"n": "VulnHub", "u": "https://www.vulnhub.com/", "d": "Downloadable vulnerable VMs to hack offline.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "Metasploitable", "u": "https://docs.rapid7.com/metasploit/metasploitable-2/", "d": "The classic intentionally-vulnerable VM.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "Hacker101", "u": "https://www.hacker101.com/", "d": "HackerOne's free bug bounty course + CTF.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "labs"},
+   {"n": "Metasploit Unleashed", "u": "https://www.offsec.com/metasploit-unleashed/", "d": "OffSec's free Metasploit course.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "labs"},
+   {"n": "CTF101", "u": "https://ctf101.org/", "d": "Learn the categories of CTF challenges.", "tag": "guide", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "labs"},
+   {"n": "Bugcrowd University", "u": "https://www.bugcrowd.com/resources/levelup/bugcrowd-university/", "d": "Free bug bounty training.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "labs"},
+   {"n": "OffSec Proving Grounds Play", "u": "https://www.offsec.com/labs/play/", "d": "Free in-browser pentest labs — 50+ machines, 3 hrs/day.", "tag": "labs", "cost": "freepaid", "fmt": "lab", "lvl": "beginner", "top": "labs"},
+   {"n": "HackMyVM", "u": "https://hackmyvm.eu/", "d": "Free community vulnerable VMs to download & root.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "labs"}
   ]},
-
- {id:"tools-core",num:"",lbl:"ESSENTIAL",title:"Essential Tools",
-  intro:"The tools working security people reach for every day — free, famous, and worth knowing by name.",
-  tip:"Install these as you need them, not all at once. Kali Linux already bundles most of the offensive ones.",
+{id:"tools-core",num:"",lbl:"ESSENTIAL",title:"Essential Tools",intro:"The tools working security people reach for every day — free, famous, and worth knowing by name.",tip:"Install these as you need them, not all at once. Kali Linux already bundles most of the offensive ones.",
   items:[
-   ["Kali Linux","https://www.kali.org/","The go-to pentesting Linux distro, with docs & training.","distro"],
-   ["Wireshark","https://www.wireshark.org/","The standard network protocol analyzer.","network","","pop"],
-   ["Nmap","https://nmap.org/","The network scanner — plus its free online book.","network","","rec"],
-   ["Burp Suite Community","https://portswigger.net/burp/communitydownload","Free edition of the web-pentest proxy.","web"],
-   ["CyberChef","https://gchq.github.io/CyberChef/","GCHQ's 'cyber swiss army knife' for data.","utility","","gem"],
-   ["VirusTotal","https://www.virustotal.com/","Scan files & URLs against 70+ engines.","analysis"],
-   ["Have I Been Pwned","https://haveibeenpwned.com/","Check if your accounts are in a breach.","osint"],
-   ["Exploit-DB","https://www.exploit-db.com/","The archive of public exploits (OffSec).","exploits"],
-   ["CrackStation","https://crackstation.net/","Free hash lookup & cracking.","cracking"],
-   ["regex101","https://regex101.com/","Build & test regex with live explanation.","utility"]
+   {"n": "Kali Linux", "u": "https://www.kali.org/", "d": "The go-to pentesting Linux distro, with docs & training.", "tag": "distro", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools"},
+   {"n": "Wireshark", "u": "https://www.wireshark.org/", "d": "The standard network protocol analyzer.", "tag": "network", "pick": "pop", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools, networking"},
+   {"n": "Nmap", "u": "https://nmap.org/", "d": "The network scanner — plus its free online book.", "tag": "network", "pick": "rec", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools, networking"},
+   {"n": "Burp Suite Community", "u": "https://portswigger.net/burp/communitydownload", "d": "Free edition of the web-pentest proxy.", "tag": "web", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools, web"},
+   {"n": "CyberChef", "u": "https://gchq.github.io/CyberChef/", "d": "GCHQ's 'cyber swiss army knife' for data.", "tag": "utility", "pick": "gem", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools"},
+   {"n": "VirusTotal", "u": "https://www.virustotal.com/", "d": "Scan files & URLs against 70+ engines.", "tag": "analysis", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "tools"},
+   {"n": "Have I Been Pwned", "u": "https://haveibeenpwned.com/", "d": "Check if your accounts are in a breach.", "tag": "osint", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools, osint"},
+   {"n": "Exploit-DB", "u": "https://www.exploit-db.com/", "d": "The archive of public exploits (OffSec).", "tag": "exploits", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools, exploitation"},
+   {"n": "CrackStation", "u": "https://crackstation.net/", "d": "Free hash lookup & cracking.", "tag": "cracking", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools, passwords"},
+   {"n": "regex101", "u": "https://regex101.com/", "d": "Build & test regex with live explanation.", "tag": "utility", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "tools"}
   ]},
-
- {id:"web",num:"04",lbl:"TRACK · OFFENSIVE",title:"Web Security & Bug Bounty",
-  intro:"Finding and reporting vulnerabilities in web apps — the most common on-ramp into offensive security and real bounty income.",
-  tip:"The path most people take: PortSwigger Academy → practice on labs → read disclosed HackerOne reports → start on real programs. Always stay in scope.",
+{id:"web",num:"04",lbl:"TRACK · OFFENSIVE",title:"Web Security & Bug Bounty",intro:"Finding and reporting vulnerabilities in web apps — the most common on-ramp into offensive security and real bounty income.",tip:"The path most people take: PortSwigger Academy → practice on labs → read disclosed HackerOne reports → start on real programs. Always stay in scope.",
   items:[
-   ["Caido","https://caido.io/","Modern web proxy — free Burp Suite alternative.","proxy","","gem"],
-   ["OWASP Top 10","https://owasp.org/www-project-top-ten/","The canonical list of web risks (2025).","reference","","rec"],
-   ["OWASP WSTG","https://owasp.org/www-project-web-security-testing-guide/","The web security testing methodology.","methodology"],
-   ["OWASP Cheat Sheets","https://cheatsheetseries.owasp.org/","Concise defense & testing cheat sheets.","reference"],
-   ["OWASP Free Tools","https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools","Index of free/open AppSec tools.","tools"],
-   ["Intigriti Hackademy","https://www.intigriti.com/researchers/hackademy","Free bug bounty learning hub.","course"],
-   ["jwt.io","https://jwt.io/","Decode, verify & learn JSON Web Tokens.","tool"],
-   ["XSS Hunter","https://xsshunter.trufflesecurity.com/","Catch blind XSS (by Truffle Security).","tool"],
-   ["Dalfox","https://github.com/hahwul/dalfox","Fast open-source XSS scanner.","scanner"],
-   ["HackerOne Reports","https://github.com/reddelexc/hackerone-reports","Top disclosed reports to learn from.","learn"],
-   ["HackerOne","https://www.hackerone.com/","Major bug bounty platform.","platform"],
-   ["Bugcrowd","https://www.bugcrowd.com/","Major bug bounty platform.","platform"],
-   ["Pentest Report Templates","https://pentestreports.com/templates","Free report templates in every format.","reporting"],
-   ["Assetnote Wordlists","https://wordlists.assetnote.io/","Up-to-date wordlists for content discovery.","wordlists"],
-   ["SecLists","https://github.com/danielmiessler/SecLists","The security tester's companion wordlists.","wordlists","","pop"],
-   ["katana","https://github.com/projectdiscovery/katana","Next-gen crawling & spidering.","recon"],
-   ["Sploitus","https://sploitus.com/","Search engine for exploits & PoCs.","search"],
-   ["APIsec University","https://www.apisecuniversity.com/","Free API security training & certs.","course"],
-   ["Wallarm API Cert","https://wallarm.thinkific.com/","Free API Security Certified Associate.","cert"],
-   ["awesome-web-security","https://github.com/qazbnm456/awesome-web-security","Curated web security resource list.","mega list"],
-   ["Bug Bounty Dork Engine","https://nitinyadav00.github.io/Bug-Bounty-Search-Engine/","Google dorks tuned for bug bounty.","recon"],
-   ["Cyber Security Wiki", "https://cyber-security.wiki/", "Payatu's community wiki of security resources, sorted by topic.", "reference"],
-   ["Web App Pentest Checklist", "https://hunter-zone.github.io/checklist/Checklist/Web-App-Pentest-Checklist.html", "OWASP-based checklist with 500+ web app test cases.", "methodology"]
+   {"n": "Caido", "u": "https://caido.io/", "d": "Modern web proxy — free Burp Suite alternative.", "tag": "proxy", "pick": "gem", "cost": "freepaid", "fmt": "tool", "lvl": "intermediate", "top": "web"},
+   {"n": "OWASP Top 10", "u": "https://owasp.org/www-project-top-ten/", "d": "The canonical list of web risks (2025).", "tag": "reference", "pick": "rec", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"},
+   {"n": "OWASP WSTG", "u": "https://owasp.org/www-project-web-security-testing-guide/", "d": "The web security testing methodology.", "tag": "methodology", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"},
+   {"n": "OWASP Cheat Sheets", "u": "https://cheatsheetseries.owasp.org/", "d": "Concise defense & testing cheat sheets.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"},
+   {"n": "OWASP Free Tools", "u": "https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools", "d": "Index of free/open AppSec tools.", "tag": "tools", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web"},
+   {"n": "Intigriti Hackademy", "u": "https://www.intigriti.com/researchers/hackademy", "d": "Free bug bounty learning hub.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "web"},
+   {"n": "jwt.io", "u": "https://jwt.io/", "d": "Decode, verify & learn JSON Web Tokens.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web"},
+   {"n": "XSS Hunter", "u": "https://xsshunter.trufflesecurity.com/", "d": "Catch blind XSS (by Truffle Security).", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web"},
+   {"n": "Dalfox", "u": "https://github.com/hahwul/dalfox", "d": "Fast open-source XSS scanner.", "tag": "scanner", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web"},
+   {"n": "HackerOne Reports", "u": "https://github.com/reddelexc/hackerone-reports", "d": "Top disclosed reports to learn from.", "tag": "learn", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "web"},
+   {"n": "HackerOne", "u": "https://www.hackerone.com/", "d": "Major bug bounty platform.", "tag": "platform", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "web"},
+   {"n": "Bugcrowd", "u": "https://www.bugcrowd.com/", "d": "Major bug bounty platform.", "tag": "platform", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "web"},
+   {"n": "Pentest Report Templates", "u": "https://pentestreports.com/templates", "d": "Free report templates in every format.", "tag": "reporting", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "web"},
+   {"n": "Assetnote Wordlists", "u": "https://wordlists.assetnote.io/", "d": "Up-to-date wordlists for content discovery.", "tag": "wordlists", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"},
+   {"n": "SecLists", "u": "https://github.com/danielmiessler/SecLists", "d": "The security tester's companion wordlists.", "tag": "wordlists", "pick": "pop", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"},
+   {"n": "katana", "u": "https://github.com/projectdiscovery/katana", "d": "Next-gen crawling & spidering.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web, recon"},
+   {"n": "Sploitus", "u": "https://sploitus.com/", "d": "Search engine for exploits & PoCs.", "tag": "search", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web, osint"},
+   {"n": "APIsec University", "u": "https://www.apisecuniversity.com/", "d": "Free API security training & certs.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "web"},
+   {"n": "Wallarm API Cert", "u": "https://wallarm.thinkific.com/", "d": "Free API Security Certified Associate.", "tag": "cert", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web, certs"},
+   {"n": "awesome-web-security", "u": "https://github.com/qazbnm456/awesome-web-security", "d": "Curated web security resource list.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "intermediate", "top": "web"},
+   {"n": "Bug Bounty Dork Engine", "u": "https://nitinyadav00.github.io/Bug-Bounty-Search-Engine/", "d": "Google dorks tuned for bug bounty.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "web, recon"},
+   {"n": "Cyber Security Wiki", "u": "https://cyber-security.wiki/", "d": "Payatu's community wiki of security resources, sorted by topic.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"},
+   {"n": "Web App Pentest Checklist", "u": "https://hunter-zone.github.io/checklist/Checklist/Web-App-Pentest-Checklist.html", "d": "OWASP-based checklist with 500+ web app test cases.", "tag": "methodology", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "web"}
   ]},
-
- {id:"redteam",num:"",lbl:"TRACK · OFFENSIVE",title:"Pentest & Red Team",
-  intro:"Network, Active Directory and infrastructure attack skills — the OSCP/CPTS world. Standard industry tooling; use only on systems you're authorized to test.",
-  tip:"Heads up: much of this is powerful offensive tooling. It's here because it's industry-standard and you'll meet it in every pentest course — but run it only in your lab or authorized engagements.",
+{id:"redteam",num:"",lbl:"TRACK · OFFENSIVE",title:"Pentest & Red Team",intro:"Network, Active Directory and infrastructure attack skills — the OSCP/CPTS world. Standard industry tooling; use only on systems you're authorized to test.",tip:"Heads up: much of this is powerful offensive tooling. It's here because it's industry-standard and you'll meet it in every pentest course — but run it only in your lab or authorized engagements.",
   items:[
-   ["nmap-reference by SudoChef","https://github.com/commit-issues/nmap-reference","Clean, practical nmap reference: scan combos, flags, NSE scripts, CTF vs real world.","scanning","","gem"],
-   ["enumeration-reference by SudoChef","https://github.com/commit-issues/enumeration-reference","What to do after the scan: web, DNS, SMB, SNMP, API fuzzing and more.","enumeration","","gem"],
-   ["exploitation-reference by SudoChef","https://github.com/commit-issues/exploitation-reference","Plain-English exploitation: shells, SQLi, LFI, SSRF, buffer overflows, evasion.","exploitation","","gem"],
-   ["HackTricks","https://hacktricks.wiki/","The red-teamer's encyclopedia of techniques.","mega wiki","","rec"],
-   ["HackTricks AI","https://ai.hacktricks.wiki/","Chat with HackTricks & prep for certs.","ai"],
-   ["PayloadsAllTheThings","https://github.com/swisskyrepo/PayloadsAllTheThings","Payloads & bypasses for every vuln class.","payloads"],
-   ["InternalAllTheThings","https://swisskyrepo.github.io/InternalAllTheThings/","AD & internal pentest cheat sheets.","cheatsheet"],
-   ["GTFOBins","https://gtfobins.github.io/","Unix binaries for bypassing local restrictions.","reference"],
-   ["WADComs","https://wadcoms.github.io/","Interactive Windows/AD offensive cheat sheet.","reference"],
-   ["revshells.com","https://www.revshells.com/","Reverse-shell generator with encoders.","tool"],
-   ["Red-Teaming-Toolkit","https://0x1.gitlab.io/pentesting/Red-Teaming-Toolkit/","Curated red-team tools by phase.","mega list"],
-   ["Awesome Red Teaming","https://github.com/yeyintminthuhtut/Awesome-Red-Teaming","Big curated red-team resource list.","mega list"],
-   ["PEASS-ng","https://github.com/peass-ng/PEASS-ng","WinPEAS/LinPEAS privilege-escalation scanners.","privesc"],
-   ["WES-NG","https://github.com/bitsadmin/wesng","Windows Exploit Suggester, next gen.","privesc"],
-   ["Seatbelt","https://github.com/GhostPack/Seatbelt","Host survey for privesc opportunities.","privesc"],
-   ["Impacket","https://github.com/fortra/impacket","Python classes for network protocols.","toolkit"],
-   ["Responder","https://github.com/lgandx/Responder","LLMNR/NBT-NS poisoning & relay.","network"],
-   ["BloodHound","https://github.com/SpecterOps/BloodHound","Map Active Directory attack paths.","active dir","","pop"],
-   ["NetExec","https://github.com/Pennyw0rth/NetExec","Network execution (the CME successor).","network"],
-   ["evil-winrm","https://github.com/Hackplayers/evil-winrm","The WinRM shell for pentesting.","shell"],
-   ["Mimikatz","https://github.com/gentilkiwi/mimikatz","Credential extraction on Windows.","creds"],
-   ["mimikatz missing manual","https://github.com/darkoperator/mimikatz-missing-manual","The reference guide for Mimikatz.","reference"],
-   ["Hashcat","https://hashcat.net/hashcat/","The fastest password recovery tool.","cracking"],
-   ["Scapy","https://github.com/secdev/scapy","Packet crafting & manipulation in Python.","network"],
-   ["BBOT","https://github.com/blacklanternsecurity/bbot","OSINT & attack-surface automation.","recon"],
-   ["OWASP Nettacker","https://github.com/OWASP/Nettacker","Automated recon & vuln scanning.","scanner"],
-   ["FLARE-VM","https://github.com/mandiant/flare-vm","Windows malware-analysis VM setup.","vm"],
-   ["Commando VM","https://github.com/mandiant/commando-vm","Windows offensive VM setup.","vm"],
-   ["Sliver","https://github.com/BishopFox/sliver","Open-source adversary emulation / C2.","c2"],
-   ["ScareCrow","https://github.com/optiv/ScareCrow","EDR-evasion payload framework.","evasion"],
-   ["HexStrike","https://github.com/0x4m4/hexstrike-ai","AI-driven offensive automation framework.","ai"],
-   ["DumpGuard","https://github.com/bytewreck/DumpGuard","Credential-dumping protection research.","research"],
-   ["ghost_eye","https://github.com/BullsEye0/ghost_eye","Information-gathering & recon tool.","recon"],
-   ["Fuzzy Security Privesc","https://www.fuzzysecurity.com/tutorials/16.html","Classic Windows privilege-escalation guide.","privesc"],
-   ["absolomb Win Privesc","https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/","Windows privesc walkthrough.","privesc"],
-   ["sushant747 OSCP Guide","https://sushant747.gitbooks.io/total-oscp-guide/content/","Total OSCP study guide.","oscp"],
-   ["vaadata Linux Privesc","https://www.vaadata.com/blog/linux-privilege-escalation-techniques-and-security-tips/","Linux privesc techniques & defenses.","privesc"],
-   ["TCM: Reverse Shell Fails","https://tcm-sec.com/things-to-try-when-your-reverse-shell-fails/","Troubleshooting reverse shells.","guide"],
-   ["LOLBAS","https://lolbas-project.github.io/","Living-off-the-land Windows binaries.","reference"],
-   ["pwntools","https://github.com/Gallopsled/pwntools","CTF exploitation framework for Python.","exploitation"],
-   ["PentestMonkey","https://pentestmonkey.net/","The classic reverse-shell cheat sheets.","cheatsheet"],
-   ["HighOn.Coffee","https://highon.coffee/blog/","Well-loved penetration-testing cheat sheets.","cheatsheet"],
-   ["ired.team","https://www.ired.team/","Offensive security & red-team technique notes.","mega wiki"],
-   ["Radioactive Directory", "https://radioactivedirectory.com/", "Structured Active Directory guide: fundamentals, attacks & defense.", "active dir"],
-   ["GOAD (Game of Active Directory)", "https://github.com/Orange-Cyberdefense/GOAD", "Build a deliberately vulnerable AD lab to practice on.", "active dir","","gem"],
-   ["SourceSudo", "https://sourcesudo.com/", "Interactive AD security modules, quizzes, labs & a simulator.", "active dir"],
-   ["Orange Cyberdefense AD Mindmap", "https://orange-cyberdefense.github.io/ocd-mindmaps/", "The famous Active Directory pentest mindmap.", "active dir"],
-   ["The Hacker Recipes", "https://www.thehacker.recipes/", "Free technical guides for ethical hacking & pentesting.", "mega wiki"],
-   ["LOLOL.farm", "https://lolol.farm/", "One searchable index of every living-off-the-land project.", "reference"],
-   ["LOLDrivers", "https://www.loldrivers.io/", "Catalog of vulnerable & malicious Windows drivers, with detections.", "reference"],
-   ["Evilginx (community)", "https://help.evilginx.com/community", "Phishing-simulation framework docs — authorized red-team engagements only.", "phishing"],
-   ["Adaptix Framework", "https://adaptix-framework.gitbook.io/adaptix-framework", "Open-source post-exploitation & adversary emulation framework.", "c2"],
-   ["Persistence Info", "https://persistence-info.github.io/", "Catalog of Windows persistence mechanisms, for attack & detection.", "reference"]
+   {"n": "nmap-reference by SudoChef", "u": "https://github.com/commit-issues/nmap-reference", "d": "Clean, practical nmap reference: scan combos, flags, NSE scripts, CTF vs real world.", "tag": "scanning", "pick": "gem", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, recon"},
+   {"n": "enumeration-reference by SudoChef", "u": "https://github.com/commit-issues/enumeration-reference", "d": "What to do after the scan: web, DNS, SMB, SNMP, API fuzzing and more.", "tag": "enumeration", "pick": "gem", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, recon"},
+   {"n": "exploitation-reference by SudoChef", "u": "https://github.com/commit-issues/exploitation-reference", "d": "Plain-English exploitation: shells, SQLi, LFI, SSRF, buffer overflows, evasion.", "tag": "exploitation", "pick": "gem", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, exploitation"},
+   {"n": "HackTricks", "u": "https://hacktricks.wiki/", "d": "The red-teamer's encyclopedia of techniques.", "tag": "mega wiki", "pick": "rec", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "HackTricks AI", "u": "https://ai.hacktricks.wiki/", "d": "Chat with HackTricks & prep for certs.", "tag": "ai", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, ai"},
+   {"n": "PayloadsAllTheThings", "u": "https://github.com/swisskyrepo/PayloadsAllTheThings", "d": "Payloads & bypasses for every vuln class.", "tag": "payloads", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "InternalAllTheThings", "u": "https://swisskyrepo.github.io/InternalAllTheThings/", "d": "AD & internal pentest cheat sheets.", "tag": "cheatsheet", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "GTFOBins", "u": "https://gtfobins.github.io/", "d": "Unix binaries for bypassing local restrictions.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "WADComs", "u": "https://wadcoms.github.io/", "d": "Interactive Windows/AD offensive cheat sheet.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "revshells.com", "u": "https://www.revshells.com/", "d": "Reverse-shell generator with encoders.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Red-Teaming-Toolkit", "u": "https://0x1.gitlab.io/pentesting/Red-Teaming-Toolkit/", "d": "Curated red-team tools by phase.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Awesome Red Teaming", "u": "https://github.com/yeyintminthuhtut/Awesome-Red-Teaming", "d": "Big curated red-team resource list.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "intermediate", "top": "pentest"},
+   {"n": "PEASS-ng", "u": "https://github.com/peass-ng/PEASS-ng", "d": "WinPEAS/LinPEAS privilege-escalation scanners.", "tag": "privesc", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, privesc"},
+   {"n": "WES-NG", "u": "https://github.com/bitsadmin/wesng", "d": "Windows Exploit Suggester, next gen.", "tag": "privesc", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, privesc"},
+   {"n": "Seatbelt", "u": "https://github.com/GhostPack/Seatbelt", "d": "Host survey for privesc opportunities.", "tag": "privesc", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, privesc"},
+   {"n": "Impacket", "u": "https://github.com/fortra/impacket", "d": "Python classes for network protocols.", "tag": "toolkit", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Responder", "u": "https://github.com/lgandx/Responder", "d": "LLMNR/NBT-NS poisoning & relay.", "tag": "network", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, networking"},
+   {"n": "BloodHound", "u": "https://github.com/SpecterOps/BloodHound", "d": "Map Active Directory attack paths.", "tag": "active dir", "pick": "pop", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, active directory"},
+   {"n": "NetExec", "u": "https://github.com/Pennyw0rth/NetExec", "d": "Network execution (the CME successor).", "tag": "network", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, networking"},
+   {"n": "evil-winrm", "u": "https://github.com/Hackplayers/evil-winrm", "d": "The WinRM shell for pentesting.", "tag": "shell", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Mimikatz", "u": "https://github.com/gentilkiwi/mimikatz", "d": "Credential extraction on Windows.", "tag": "creds", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "mimikatz missing manual", "u": "https://github.com/darkoperator/mimikatz-missing-manual", "d": "The reference guide for Mimikatz.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Hashcat", "u": "https://hashcat.net/hashcat/", "d": "The fastest password recovery tool.", "tag": "cracking", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, passwords"},
+   {"n": "Scapy", "u": "https://github.com/secdev/scapy", "d": "Packet crafting & manipulation in Python.", "tag": "network", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, networking"},
+   {"n": "BBOT", "u": "https://github.com/blacklanternsecurity/bbot", "d": "OSINT & attack-surface automation.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, recon"},
+   {"n": "OWASP Nettacker", "u": "https://github.com/OWASP/Nettacker", "d": "Automated recon & vuln scanning.", "tag": "scanner", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "FLARE-VM", "u": "https://github.com/mandiant/flare-vm", "d": "Windows malware-analysis VM setup.", "tag": "vm", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Commando VM", "u": "https://github.com/mandiant/commando-vm", "d": "Windows offensive VM setup.", "tag": "vm", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Sliver", "u": "https://github.com/BishopFox/sliver", "d": "Open-source adversary emulation / C2.", "tag": "c2", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "ScareCrow", "u": "https://github.com/optiv/ScareCrow", "d": "EDR-evasion payload framework.", "tag": "evasion", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, exploitation"},
+   {"n": "HexStrike", "u": "https://github.com/0x4m4/hexstrike-ai", "d": "AI-driven offensive automation framework.", "tag": "ai", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, ai"},
+   {"n": "DumpGuard", "u": "https://github.com/bytewreck/DumpGuard", "d": "Credential-dumping protection research.", "tag": "research", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "pentest"},
+   {"n": "ghost_eye", "u": "https://github.com/BullsEye0/ghost_eye", "d": "Information-gathering & recon tool.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, recon"},
+   {"n": "Fuzzy Security Privesc", "u": "https://www.fuzzysecurity.com/tutorials/16.html", "d": "Classic Windows privilege-escalation guide.", "tag": "privesc", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, privesc"},
+   {"n": "absolomb Win Privesc", "u": "https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/", "d": "Windows privesc walkthrough.", "tag": "privesc", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, privesc"},
+   {"n": "sushant747 OSCP Guide", "u": "https://sushant747.gitbooks.io/total-oscp-guide/content/", "d": "Total OSCP study guide.", "tag": "oscp", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, certs"},
+   {"n": "vaadata Linux Privesc", "u": "https://www.vaadata.com/blog/linux-privilege-escalation-techniques-and-security-tips/", "d": "Linux privesc techniques & defenses.", "tag": "privesc", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, privesc"},
+   {"n": "TCM: Reverse Shell Fails", "u": "https://tcm-sec.com/things-to-try-when-your-reverse-shell-fails/", "d": "Troubleshooting reverse shells.", "tag": "guide", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "pentest"},
+   {"n": "LOLBAS", "u": "https://lolbas-project.github.io/", "d": "Living-off-the-land Windows binaries.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "pwntools", "u": "https://github.com/Gallopsled/pwntools", "d": "CTF exploitation framework for Python.", "tag": "exploitation", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, exploitation"},
+   {"n": "PentestMonkey", "u": "https://pentestmonkey.net/", "d": "The classic reverse-shell cheat sheets.", "tag": "cheatsheet", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "HighOn.Coffee", "u": "https://highon.coffee/blog/", "d": "Well-loved penetration-testing cheat sheets.", "tag": "cheatsheet", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "ired.team", "u": "https://www.ired.team/", "d": "Offensive security & red-team technique notes.", "tag": "mega wiki", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Radioactive Directory", "u": "https://radioactivedirectory.com/", "d": "Structured Active Directory guide: fundamentals, attacks & defense.", "tag": "active dir", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, active directory"},
+   {"n": "GOAD (Game of Active Directory)", "u": "https://github.com/Orange-Cyberdefense/GOAD", "d": "Build a deliberately vulnerable AD lab to practice on.", "tag": "active dir", "pick": "gem", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, active directory"},
+   {"n": "SourceSudo", "u": "https://sourcesudo.com/", "d": "Interactive AD security modules, quizzes, labs & a simulator.", "tag": "active dir", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, active directory"},
+   {"n": "Orange Cyberdefense AD Mindmap", "u": "https://orange-cyberdefense.github.io/ocd-mindmaps/", "d": "The famous Active Directory pentest mindmap.", "tag": "active dir", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, active directory"},
+   {"n": "The Hacker Recipes", "u": "https://www.thehacker.recipes/", "d": "Free technical guides for ethical hacking & pentesting.", "tag": "mega wiki", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "LOLOL.farm", "u": "https://lolol.farm/", "d": "One searchable index of every living-off-the-land project.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "LOLDrivers", "u": "https://www.loldrivers.io/", "d": "Catalog of vulnerable & malicious Windows drivers, with detections.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Evilginx (community)", "u": "https://help.evilginx.com/community", "d": "Phishing-simulation framework docs — authorized red-team engagements only.", "tag": "phishing", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest, social engineering"},
+   {"n": "Adaptix Framework", "u": "https://adaptix-framework.gitbook.io/adaptix-framework", "d": "Open-source post-exploitation & adversary emulation framework.", "tag": "c2", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "pentest"},
+   {"n": "Persistence Info", "u": "https://persistence-info.github.io/", "d": "Catalog of Windows persistence mechanisms, for attack & detection.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "pentest"}
   ]},
-
- {id:"blue",num:"",lbl:"TRACK · DEFENSIVE",title:"Blue Team · SOC · DFIR · Threat Intel",
-  intro:"Detecting, investigating and defending — the biggest hiring area in security. SOC analysis, incident response, forensics and threat intel.",
-  tip:"Blue team is where the most entry-level jobs are. Learn a SIEM (Splunk or Wazuh), ATT&CK, and basic log analysis and you're employable.",
+{id:"blue",num:"",lbl:"TRACK · DEFENSIVE",title:"Blue Team · SOC · DFIR · Threat Intel",intro:"Detecting, investigating and defending — the biggest hiring area in security. SOC analysis, incident response, forensics and threat intel.",tip:"Blue team is where the most entry-level jobs are. Learn a SIEM (Splunk or Wazuh), ATT&CK, and basic log analysis and you're employable.",
   items:[
-   ["MITRE ATT&CK","https://attack.mitre.org/","The framework of real-world attacker behavior.","framework","","pop"],
-   ["MITRE CWE","https://cwe.mitre.org/","Catalog of software weakness types.","reference"],
-   ["NIST","https://www.nist.gov/cyberframework","Cybersecurity Framework & standards.","standards"],
-   ["NIST CFReDS","https://cfreds.nist.gov/","Free forensic datasets to practice on.","forensics"],
-   ["Splunk (Free)","https://www.splunk.com/en_us/download/splunk-enterprise.html","Industry SIEM — free tier up to 500MB/day.","siem"],
-   ["Wazuh","https://wazuh.com/","Free, open-source SIEM/XDR.","siem"],
-   ["Snort","https://www.snort.org/","Open-source network intrusion detection.","ids"],
-   ["Elastic Security Labs","https://www.elastic.co/security-labs","Detection engineering & threat research.","research"],
-   ["ANY.RUN TI Lookup","https://intelligence.any.run/","Threat-intel lookups (free tier).","threat intel"],
-   ["Check Point Threat Map","https://threatmap.checkpoint.com/","Live global attack map.","viz"],
-   ["SOCRadar CTI Kit","https://start.me/p/gGj8gn/mastering-threat-intelligence-platforms","Curated threat-intel tools & methods.","threat intel"],
-   ["Threat Modeling Connect","https://www.threatmodelingconnect.com/","Community threat-model library.","threat model"],
-   ["Google SOC Paths","https://www.cloudskillsboost.google/","Free SOC-focused learning paths.","course"],
-   ["Centri (formerly Security Blue Team)","https://www.centri.org/","Free blue-team intro courses.","course"],
-   ["Microsoft Security-101","https://microsoft.github.io/Security-101/","Free security fundamentals curriculum.","course"],
-   ["ssh-audit","https://github.com/jtesta/ssh-audit","Audit your own SSH servers & clients.","hardening"],
-   ["hagezi DNS Blocklists","https://github.com/hagezi/dns-blocklists","Strong DNS blocklists (great with Pi-hole).","hardening"],
-   ["Sublime Analyzer","https://analyzer.sublime.security/","Free email / phishing analysis.","email"],
-   ["urlscan.io","https://urlscan.io/","Scan & inspect suspicious URLs.","analysis"],
-   ["Atomic Red Team","https://github.com/redcanaryco/atomic-red-team","Test detections against ATT&CK techniques.","detection"],
-   ["Free Cyber APIs","https://upskilld.com/article/free-cybersecurity-apis/","Index of free security/threat APIs.","apis"],
-   ["CyberDefenders","https://cyberdefenders.org/","Free blue-team & DFIR CTF-style challenges.","challenges","","rec"],
-   ["LetsDefend","https://letsdefend.io/","Hands-on SOC analyst training (free tier).","soc"],
-   ["Blue Team Labs Online","https://blueteamlabs.online/","Free investigation & DFIR challenges.","challenges"],
-   ["Malware-Traffic-Analysis","https://www.malware-traffic-analysis.net/","Free packet-capture & traffic-analysis exercises.","forensics"],
-   ["The DFIR Report","https://thedfirreport.com/","Real intrusions documented start to finish.","threat intel","","gem"],
-   ["SigmaHQ","https://github.com/SigmaHQ/sigma","Shareable detection-rule format & ruleset.","detection"],
-   ["Volatility","https://www.volatilityfoundation.org/","The standard memory-forensics framework.","forensics"],
-   ["Autopsy","https://www.autopsy.com/","Free digital-forensics platform.","forensics"],
-   ["Security Onion","https://securityonionsolutions.com/","Free Linux distro for hunting & monitoring.","nsm"],
-   ["MISP","https://www.misp-project.org/","Open-source threat-intel sharing platform.","threat intel"],
-   ["abuse.ch","https://abuse.ch/","Free malware & threat-intel feeds (MalwareBazaar, URLhaus).","feeds"],
-   ["CISA KEV","https://www.cisa.gov/known-exploited-vulnerabilities-catalog","Known Exploited Vulnerabilities catalog.","reference"],
-   ["Velociraptor","https://docs.velociraptor.app/","Endpoint visibility & DFIR hunting.","dfir"],
-   ["MITRE D3FEND", "https://d3fend.mitre.org/", "Knowledge graph of defensive countermeasures — ATT&CK's partner.", "framework"]
+   {"n": "MITRE ATT&CK", "u": "https://attack.mitre.org/", "d": "The framework of real-world attacker behavior.", "tag": "framework", "pick": "pop", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "blue team"},
+   {"n": "MITRE CWE", "u": "https://cwe.mitre.org/", "d": "Catalog of software weakness types.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "blue team"},
+   {"n": "NIST", "u": "https://www.nist.gov/cyberframework", "d": "Cybersecurity Framework & standards.", "tag": "standards", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "blue team"},
+   {"n": "NIST CFReDS", "u": "https://cfreds.nist.gov/", "d": "Free forensic datasets to practice on.", "tag": "forensics", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, forensics"},
+   {"n": "Splunk (Free)", "u": "https://www.splunk.com/en_us/download/splunk-enterprise.html", "d": "Industry SIEM — free tier up to 500MB/day.", "tag": "siem", "cost": "freepaid", "fmt": "tool", "lvl": "intermediate", "top": "blue team, detection"},
+   {"n": "Wazuh", "u": "https://wazuh.com/", "d": "Free, open-source SIEM/XDR.", "tag": "siem", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, detection"},
+   {"n": "Snort", "u": "https://www.snort.org/", "d": "Open-source network intrusion detection.", "tag": "ids", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team"},
+   {"n": "Elastic Security Labs", "u": "https://www.elastic.co/security-labs", "d": "Detection engineering & threat research.", "tag": "research", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "blue team"},
+   {"n": "ANY.RUN TI Lookup", "u": "https://intelligence.any.run/", "d": "Threat-intel lookups (free tier).", "tag": "threat intel", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, threat intel"},
+   {"n": "Check Point Threat Map", "u": "https://threatmap.checkpoint.com/", "d": "Live global attack map.", "tag": "viz", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team"},
+   {"n": "SOCRadar CTI Kit", "u": "https://start.me/p/gGj8gn/mastering-threat-intelligence-platforms", "d": "Curated threat-intel tools & methods.", "tag": "threat intel", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, threat intel"},
+   {"n": "Threat Modeling Connect", "u": "https://www.threatmodelingconnect.com/", "d": "Community threat-model library.", "tag": "threat model", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, hardening"},
+   {"n": "Google SOC Paths", "u": "https://www.cloudskillsboost.google/", "d": "Free SOC-focused learning paths.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "blue team"},
+   {"n": "Centri (formerly Security Blue Team)", "u": "https://www.centri.org/", "d": "Free blue-team intro courses.", "tag": "course", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "blue team"},
+   {"n": "Microsoft Security-101", "u": "https://microsoft.github.io/Security-101/", "d": "Free security fundamentals curriculum.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "blue team"},
+   {"n": "ssh-audit", "u": "https://github.com/jtesta/ssh-audit", "d": "Audit your own SSH servers & clients.", "tag": "hardening", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, hardening"},
+   {"n": "hagezi DNS Blocklists", "u": "https://github.com/hagezi/dns-blocklists", "d": "Strong DNS blocklists (great with Pi-hole).", "tag": "hardening", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, hardening"},
+   {"n": "Sublime Analyzer", "u": "https://analyzer.sublime.security/", "d": "Free email / phishing analysis.", "tag": "email", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, osint"},
+   {"n": "urlscan.io", "u": "https://urlscan.io/", "d": "Scan & inspect suspicious URLs.", "tag": "analysis", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "blue team"},
+   {"n": "Atomic Red Team", "u": "https://github.com/redcanaryco/atomic-red-team", "d": "Test detections against ATT&CK techniques.", "tag": "detection", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, detection"},
+   {"n": "Free Cyber APIs", "u": "https://upskilld.com/article/free-cybersecurity-apis/", "d": "Index of free security/threat APIs.", "tag": "apis", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, web"},
+   {"n": "CyberDefenders", "u": "https://cyberdefenders.org/", "d": "Free blue-team & DFIR CTF-style challenges.", "tag": "challenges", "pick": "rec", "cost": "freepaid", "fmt": "ctf", "lvl": "intermediate", "top": "blue team"},
+   {"n": "LetsDefend", "u": "https://letsdefend.io/", "d": "Hands-on SOC analyst training (free tier).", "tag": "soc", "cost": "freepaid", "fmt": "tool", "lvl": "intermediate", "top": "blue team, detection"},
+   {"n": "Blue Team Labs Online", "u": "https://blueteamlabs.online/", "d": "Free investigation & DFIR challenges.", "tag": "challenges", "cost": "free", "fmt": "ctf", "lvl": "intermediate", "top": "blue team"},
+   {"n": "Malware-Traffic-Analysis", "u": "https://www.malware-traffic-analysis.net/", "d": "Free packet-capture & traffic-analysis exercises.", "tag": "forensics", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, forensics"},
+   {"n": "The DFIR Report", "u": "https://thedfirreport.com/", "d": "Real intrusions documented start to finish.", "tag": "threat intel", "pick": "gem", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, threat intel"},
+   {"n": "SigmaHQ", "u": "https://github.com/SigmaHQ/sigma", "d": "Shareable detection-rule format & ruleset.", "tag": "detection", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, detection"},
+   {"n": "Volatility", "u": "https://www.volatilityfoundation.org/", "d": "The standard memory-forensics framework.", "tag": "forensics", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, forensics"},
+   {"n": "Autopsy", "u": "https://www.autopsy.com/", "d": "Free digital-forensics platform.", "tag": "forensics", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, forensics"},
+   {"n": "Security Onion", "u": "https://securityonionsolutions.com/", "d": "Free Linux distro for hunting & monitoring.", "tag": "nsm", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team"},
+   {"n": "MISP", "u": "https://www.misp-project.org/", "d": "Open-source threat-intel sharing platform.", "tag": "threat intel", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, threat intel"},
+   {"n": "abuse.ch", "u": "https://abuse.ch/", "d": "Free malware & threat-intel feeds (MalwareBazaar, URLhaus).", "tag": "feeds", "cost": "free", "fmt": "list", "lvl": "intermediate", "top": "blue team"},
+   {"n": "CISA KEV", "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "d": "Known Exploited Vulnerabilities catalog.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "blue team"},
+   {"n": "Velociraptor", "u": "https://docs.velociraptor.app/", "d": "Endpoint visibility & DFIR hunting.", "tag": "dfir", "cost": "free", "fmt": "tool", "lvl": "intermediate", "top": "blue team, forensics"},
+   {"n": "MITRE D3FEND", "u": "https://d3fend.mitre.org/", "d": "Knowledge graph of defensive countermeasures — ATT&CK's partner.", "tag": "framework", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "blue team"}
   ]},
-
- {id:"cloud",num:"",lbl:"TRACK · CLOUD",title:"Cloud Security",
-  intro:"Securing AWS, Azure and GCP is one of the fastest-growing, best-paid areas in security. Learn cloud fundamentals first, then break these deliberately-vulnerable environments.",
-  tip:"Always use a free-tier or throwaway cloud account for labs, set a billing alarm, and tear everything down when you're done — a resource left running can cost money or get abused.",
+{id:"cloud",num:"",lbl:"TRACK · CLOUD",title:"Cloud Security",intro:"Securing AWS, Azure and GCP is one of the fastest-growing, best-paid areas in security. Learn cloud fundamentals first, then break these deliberately-vulnerable environments.",tip:"Always use a free-tier or throwaway cloud account for labs, set a billing alarm, and tear everything down when you're done — a resource left running can cost money or get abused.",
   items:[
-   ["flaws.cloud","http://flaws.cloud/","Hands-on AWS security challenge (then try flaws2.cloud).","lab","","rec"],
-   ["CloudGoat","https://github.com/RhinoSecurityLabs/cloudgoat","Vulnerable-by-design AWS environment to attack.","lab"],
-   ["AWSGoat","https://github.com/ine-labs/AWSGoat","Damn-vulnerable AWS infrastructure to practice on.","lab"],
-   ["Kubernetes Goat","https://madhuakula.com/kubernetes-goat/","Vulnerable K8s cluster for container security.","lab"],
-   ["PwnedLabs","https://pwnedlabs.io/","Free hands-on cloud security labs.","labs","","gem"],
-   ["AWS Skill Builder","https://skillbuilder.aws/","Free official AWS training, including security.","course"],
-   ["Microsoft Learn","https://learn.microsoft.com/en-us/training/","Free Azure & security learning paths.","course"],
-   ["Cloud Security Alliance","https://cloudsecurityalliance.org/education/","Free cloud security guidance & training.","reference"],
-   ["HackTricks Cloud","https://cloud.hacktricks.wiki/","The cloud-pentest encyclopedia (AWS/Azure/GCP/K8s).","mega wiki","","pop"],
-   ["Hacking The Cloud", "https://hackingthe.cloud/", "Encyclopedia of offensive AWS, Azure & GCP techniques.", "mega wiki"]
+   {"n": "flaws.cloud", "u": "http://flaws.cloud/", "d": "Hands-on AWS security challenge (then try flaws2.cloud).", "tag": "lab", "pick": "rec", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "cloud"},
+   {"n": "CloudGoat", "u": "https://github.com/RhinoSecurityLabs/cloudgoat", "d": "Vulnerable-by-design AWS environment to attack.", "tag": "lab", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "cloud"},
+   {"n": "AWSGoat", "u": "https://github.com/ine-labs/AWSGoat", "d": "Damn-vulnerable AWS infrastructure to practice on.", "tag": "lab", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "cloud"},
+   {"n": "Kubernetes Goat", "u": "https://madhuakula.com/kubernetes-goat/", "d": "Vulnerable K8s cluster for container security.", "tag": "lab", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "cloud"},
+   {"n": "PwnedLabs", "u": "https://pwnedlabs.io/", "d": "Free hands-on cloud security labs.", "tag": "labs", "pick": "gem", "cost": "freepaid", "fmt": "lab", "lvl": "intermediate", "top": "cloud"},
+   {"n": "AWS Skill Builder", "u": "https://skillbuilder.aws/", "d": "Free official AWS training, including security.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "cloud"},
+   {"n": "Microsoft Learn", "u": "https://learn.microsoft.com/en-us/training/", "d": "Free Azure & security learning paths.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "cloud"},
+   {"n": "Cloud Security Alliance", "u": "https://cloudsecurityalliance.org/education/", "d": "Free cloud security guidance & training.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "cloud"},
+   {"n": "HackTricks Cloud", "u": "https://cloud.hacktricks.wiki/", "d": "The cloud-pentest encyclopedia (AWS/Azure/GCP/K8s).", "tag": "mega wiki", "pick": "pop", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "cloud"},
+   {"n": "Hacking The Cloud", "u": "https://hackingthe.cloud/", "d": "Encyclopedia of offensive AWS, Azure & GCP techniques.", "tag": "mega wiki", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "cloud"}
   ]},
-
- {id:"osint",num:"",lbl:"TRACK · INVESTIGATION",title:"OSINT",
-  intro:"Open-source intelligence — finding information from public sources. Used in recon, investigations, journalism and fraud work.",
-  tip:"OSINT has real ethics. Collect from public sources, respect privacy law, and never use these to harass or dox — that's a red line.",
+{id:"osint",num:"",lbl:"TRACK · INVESTIGATION",title:"OSINT",intro:"Open-source intelligence — finding information from public sources. Used in recon, investigations, journalism and fraud work.",tip:"OSINT has real ethics. Collect from public sources, respect privacy law, and never use these to harass or dox — that's a red line.",
   items:[
-   ["OSINT Framework","https://osintframework.com/","The classic categorized OSINT tool tree.","directory","","pop"],
-   ["Nixintel Resource List","https://start.me/p/rx6Qj8/nixintel-s-osint-resource-list","Big curated OSINT start page.","directory"],
-   ["Ultimate OSINT Collection","https://start.me/p/DPYPMz/the-ultimate-osint-collection","Massive categorized OSINT index.","directory"],
-   ["OSINT Techniques Tools","https://www.osinttechniques.com/osint-tools.html","Curated, maintained OSINT toolset.","directory"],
-   ["The OSINT Rack","https://www.mariosantella.com/the-osint-rack/","Continuously-updated OSINT collection.","directory"],
-   ["The OSINT Toolbox","https://github.com/The-Osint-Toolbox","35+ repos of OSINT resources.","directory"],
-   ["Aware Online Tools","https://www.aware-online.com/en/osint-tools/","OSINT tools tagged free vs paid.","directory"],
-   ["Shodan","https://www.shodan.io/","Search engine for internet-connected devices.","search"],
-   ["FOFA","https://en.fofa.info/","Cyberspace mapping search engine.","search"],
-   ["Intelligence X","https://intelx.io/","Search Tor, data leaks & the public web.","search"],
-   ["Google Dorking by SudoChef","https://github.com/commit-issues/google-dorking","Complete dorking & search-engine intelligence reference: Google, Bing, Yandex, Shodan, GitHub.","dorks","","gem"],
-   ["Subdomain Finder","https://subdomainfinder.c99.nl/","Web-based subdomain enumeration.","recon"],
-   ["Wayback Machine","https://web.archive.org/","Inspect historical versions of sites.","archive"],
-   ["GHunt","https://github.com/mxrch/GHunt","Investigate Google accounts from an email.","people"],
-   ["Osintgram","https://github.com/Datalux/Osintgram","Instagram OSINT (may be rate-limited).","social"],
-   ["crt.sh","https://crt.sh/","Certificate-transparency / subdomain search.","recon"],
-   ["OSINT At Home","https://www.youtube.com/playlist?list=PLrFPX1Vfqk3ehZKSFeb9pVIHqxqrNW8Sy","Video series on geolocation OSINT.","video"],
-   ["Sherlock","https://github.com/sherlock-project/sherlock","Hunt a username across 400+ social networks.","people"],
-   ["bugbounty.info", "https://bugbounty.info/", "Living wiki of bug bounty recon methodology.", "recon"],
-   ["Bellingcat Toolkit", "https://bellingcat.gitbook.io/toolkit", "Bellingcat's directory of investigation tools, with reviews.", "directory","","rec"]
+   {"n": "OSINT Framework", "u": "https://osintframework.com/", "d": "The classic categorized OSINT tool tree.", "tag": "directory", "pick": "pop", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "Nixintel Resource List", "u": "https://start.me/p/rx6Qj8/nixintel-s-osint-resource-list", "d": "Big curated OSINT start page.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "Ultimate OSINT Collection", "u": "https://start.me/p/DPYPMz/the-ultimate-osint-collection", "d": "Massive categorized OSINT index.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "OSINT Techniques Tools", "u": "https://www.osinttechniques.com/osint-tools.html", "d": "Curated, maintained OSINT toolset.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "The OSINT Rack", "u": "https://www.mariosantella.com/the-osint-rack/", "d": "Continuously-updated OSINT collection.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "The OSINT Toolbox", "u": "https://github.com/The-Osint-Toolbox", "d": "35+ repos of OSINT resources.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "Aware Online Tools", "u": "https://www.aware-online.com/en/osint-tools/", "d": "OSINT tools tagged free vs paid.", "tag": "directory", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "Shodan", "u": "https://www.shodan.io/", "d": "Search engine for internet-connected devices.", "tag": "search", "cost": "freepaid", "fmt": "tool", "lvl": "beginner", "top": "osint"},
+   {"n": "FOFA", "u": "https://en.fofa.info/", "d": "Cyberspace mapping search engine.", "tag": "search", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "osint"},
+   {"n": "Intelligence X", "u": "https://intelx.io/", "d": "Search Tor, data leaks & the public web.", "tag": "search", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "osint"},
+   {"n": "Google Dorking by SudoChef", "u": "https://github.com/commit-issues/google-dorking", "d": "Complete dorking & search-engine intelligence reference: Google, Bing, Yandex, Shodan, GitHub.", "tag": "dorks", "pick": "gem", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "osint"},
+   {"n": "Subdomain Finder", "u": "https://subdomainfinder.c99.nl/", "d": "Web-based subdomain enumeration.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "osint, recon"},
+   {"n": "Wayback Machine", "u": "https://web.archive.org/", "d": "Inspect historical versions of sites.", "tag": "archive", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"},
+   {"n": "GHunt", "u": "https://github.com/mxrch/GHunt", "d": "Investigate Google accounts from an email.", "tag": "people", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "osint"},
+   {"n": "Osintgram", "u": "https://github.com/Datalux/Osintgram", "d": "Instagram OSINT (may be rate-limited).", "tag": "social", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "osint"},
+   {"n": "crt.sh", "u": "https://crt.sh/", "d": "Certificate-transparency / subdomain search.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "osint, recon"},
+   {"n": "OSINT At Home", "u": "https://www.youtube.com/playlist?list=PLrFPX1Vfqk3ehZKSFeb9pVIHqxqrNW8Sy", "d": "Video series on geolocation OSINT.", "tag": "video", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "osint"},
+   {"n": "Sherlock", "u": "https://github.com/sherlock-project/sherlock", "d": "Hunt a username across 400+ social networks.", "tag": "people", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "osint"},
+   {"n": "bugbounty.info", "u": "https://bugbounty.info/", "d": "Living wiki of bug bounty recon methodology.", "tag": "recon", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "osint, recon"},
+   {"n": "Bellingcat Toolkit", "u": "https://bellingcat.gitbook.io/toolkit", "d": "Bellingcat's directory of investigation tools, with reviews.", "tag": "directory", "pick": "rec", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "osint"}
   ]},
-
- {id:"crypto",num:"",lbl:"TRACK · SPECIALTY",title:"Cryptography",
-  intro:"The math that secures everything. Start light, then earn it by breaking toy crypto in the challenges.",
+{id:"crypto",num:"",lbl:"TRACK · SPECIALTY",title:"Cryptography",intro:"The math that secures everything. Start light, then earn it by breaking toy crypto in the challenges.",
   items:[
-   ["Crypto101","https://www.crypto101.io/","Free, friendly intro-to-cryptography book.","book","","gem"],
-   ["Cryptopals","https://cryptopals.com/","The famous hands-on crypto challenges.","challenges","","rec"],
-   ["CryptoHack","https://cryptohack.org/","Learn crypto by solving fun puzzles.","challenges","","pop"],
-   ["Dan Boneh: Cryptography I","https://www.coursera.org/learn/crypto","The classic university crypto course (audit free).","course"],
-   ["connor-mccartney crypto","https://connor-mccartney.github.io/cryptography/","CTF cryptography write-ups.","writeups"],
-   ["Boneh–Shoup (free book)","https://toc.cryptobook.us/","A Graduate Course in Applied Cryptography.","book"]
+   {"n": "Crypto101", "u": "https://www.crypto101.io/", "d": "Free, friendly intro-to-cryptography book.", "tag": "book", "pick": "gem", "cost": "free", "fmt": "book", "lvl": "beginner", "top": "crypto"},
+   {"n": "Cryptopals", "u": "https://cryptopals.com/", "d": "The famous hands-on crypto challenges.", "tag": "challenges", "pick": "rec", "cost": "free", "fmt": "ctf", "lvl": "intermediate", "top": "crypto"},
+   {"n": "CryptoHack", "u": "https://cryptohack.org/", "d": "Learn crypto by solving fun puzzles.", "tag": "challenges", "pick": "pop", "cost": "free", "fmt": "ctf", "lvl": "intermediate", "top": "crypto"},
+   {"n": "Dan Boneh: Cryptography I", "u": "https://crypto.stanford.edu/~dabo/courses/OnlineCrypto/", "d": "The classic university crypto course. Every lecture free, plus a free textbook.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "crypto"},
+   {"n": "connor-mccartney crypto", "u": "https://connor-mccartney.github.io/cryptography/", "d": "CTF cryptography write-ups.", "tag": "writeups", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "crypto"},
+   {"n": "Boneh–Shoup (free book)", "u": "https://toc.cryptobook.us/", "d": "A Graduate Course in Applied Cryptography.", "tag": "book", "cost": "free", "fmt": "book", "lvl": "intermediate", "top": "crypto"}
   ]},
-
- {id:"malware",num:"",lbl:"TRACK · ADVANCED",title:"Malware Analysis & Reverse Engineering",
-  intro:"Taking software and malware apart to understand how it works. This is deep-end material — build the foundations first, and only handle live samples in an isolated VM.",
-  tip:"Live malware is dangerous. Analyze samples only in an isolated, snapshotted VM with no network access to anything you care about.",
+{id:"malware",num:"",lbl:"TRACK · ADVANCED",title:"Malware Analysis & Reverse Engineering",intro:"Taking software and malware apart to understand how it works. This is deep-end material — build the foundations first, and only handle live samples in an isolated VM.",tip:"Live malware is dangerous. Analyze samples only in an isolated, snapshotted VM with no network access to anything you care about.",
   items:[
-   ["Malware Unicorn RE101","https://malwareunicorn.org/workshops/re101.html","The beloved reverse-engineering workshop.","course","","rec"],
-   ["class.malware.re","https://class.malware.re/","Intro to malware analysis & RE course.","course"],
-   ["OpenSecurityTraining2","https://p.ost2.fyi/","Free deep courses: x86 asm, RE, more.","course","","gem"],
-   ["Nightmare (guyinatuxedo)","https://guyinatuxedo.github.io/","Free binary-exploitation / RE course.","course"],
-   ["awesome-reversing","https://github.com/tylerha97/awesome-reversing","Curated RE resources.","mega list"],
-   ["wtsxDev reverse-engineering","https://github.com/wtsxDev/reverse-engineering","Another big RE resource list.","mega list"],
-   ["RE-MA-Roadmap","https://github.com/x86byte/RE-MA-Roadmap","Reverse engineering & malware analysis path.","roadmap"],
-   ["Cutter","https://cutter.re/","Free, open-source RE platform (Rizin).","tool"],
-   ["REMnux","https://remnux.org/","The free Linux toolkit for malware analysis.","tool"],
-   ["How to Use Ghidra","https://www.varonis.com/blog/how-to-use-ghidra","Beginner guide to the NSA's RE tool.","guide"],
-   ["Detect-It-Easy","https://github.com/horsicq/Detect-It-Easy","Identify file types & packers.","tool"],
-   ["MalwareTech Challenges","https://github.com/MalwareTech/Beginner-Reversing-Challenges","Beginner reversing challenges.","practice"],
-   ["Practical Malware Analysis Labs","https://github.com/mikesiko/PracticalMalwareAnalysis-Labs","Lab files for the classic PMA book.","labs"],
-   ["SensePost x86 Crash Course","https://sensepost.com/blogstatic/2014/01/SensePost_crash_course_in_x86_assembly-.pdf","Assembly fundamentals PDF.","asm"],
-   ["Lena's Reversing for Newbies","https://forum.tuts4you.com/files/file/1307-lenas-reversing-for-newbies/","Classic beginner RE tutorial series.","course"],
-   ["vx-underground","https://vx-underground.org/","Largest collection of malware papers & samples.","archive"],
-   ["awesome-malware-development","https://github.com/rootkit-io/awesome-malware-development","Maldev learning resources.","mega list"],
-   ["maldev-for-dummies","https://github.com/chvancooten/maldev-for-dummies","Intro course to malware development.","course"],
-   ["cocomelonc blog","https://cocomelonc.github.io/","Hands-on malware-dev & RE write-ups.","blog"],
-   ["0x00sec","https://0x00sec.org/","Community for RE, maldev & low-level security.","community"],
-   ["Paged Out!","https://pagedout.institute/","Free one-page technical security zine.","zine"],
-   ["tmp.0ut","https://tmpout.sh/","Zine on ELF, RE & low-level hacking.","zine"],
-   ["Cosmodium CyberSecurity","https://www.youtube.com/@CosmodiumCS","Malware-engineering video courses.","video"],
-   ["crackmes.one","https://crackmes.one/","Free crackmes to practice reverse engineering.","practice"],
-   ["begin.re","https://www.begin.re/","Free beginner reverse-engineering course.","course"],
-   ["RE for Beginners (book)","https://beginners.re/","Free 1000+ page RE book by Yurichev.","book"],
-   ["OALabs","https://www.youtube.com/@OALABS","Practical malware-RE videos & streams.","video"],
-   ["MalDev Academy","https://maldevacademy.com/","In-depth, structured malware development course.","course","paid"],
-   ["Zero2Automated","https://courses.zero2auto.com/","Advanced malware analysis & unpacking course.","course","paid"],
-   ["Ghidra","https://ghidra-sre.org/","The NSA's free reverse-engineering suite.","tool","","pop"],
-   ["x64dbg","https://x64dbg.com/","Open-source Windows debugger.","tool"],
-   ["Rizin / radare2","https://rizin.re/","Open-source RE framework (powers Cutter).","tool"],
-   ["pwndbg","https://github.com/pwndbg/pwndbg","GDB plug-in for exploit development.","tool"]
+   {"n": "Malware Unicorn RE101", "u": "https://malwareunicorn.org/workshops/re101.html", "d": "The beloved reverse-engineering workshop.", "tag": "course", "pick": "rec", "cost": "free", "fmt": "course", "lvl": "advanced", "top": "malware"},
+   {"n": "class.malware.re", "u": "https://class.malware.re/", "d": "Intro to malware analysis & RE course.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "malware"},
+   {"n": "OpenSecurityTraining2", "u": "https://p.ost2.fyi/", "d": "Free deep courses: x86 asm, RE, more.", "tag": "course", "pick": "gem", "cost": "free", "fmt": "course", "lvl": "advanced", "top": "malware"},
+   {"n": "Nightmare (guyinatuxedo)", "u": "https://guyinatuxedo.github.io/", "d": "Free binary-exploitation / RE course.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "advanced", "top": "malware"},
+   {"n": "awesome-reversing", "u": "https://github.com/tylerha97/awesome-reversing", "d": "Curated RE resources.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "advanced", "top": "malware"},
+   {"n": "wtsxDev reverse-engineering", "u": "https://github.com/wtsxDev/reverse-engineering", "d": "Another big RE resource list.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "advanced", "top": "malware"},
+   {"n": "RE-MA-Roadmap", "u": "https://github.com/x86byte/RE-MA-Roadmap", "d": "Reverse engineering & malware analysis path.", "tag": "roadmap", "cost": "free", "fmt": "list", "lvl": "advanced", "top": "malware"},
+   {"n": "Cutter", "u": "https://cutter.re/", "d": "Free, open-source RE platform (Rizin).", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"},
+   {"n": "REMnux", "u": "https://remnux.org/", "d": "The free Linux toolkit for malware analysis.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"},
+   {"n": "How to Use Ghidra", "u": "https://www.varonis.com/blog/how-to-use-ghidra", "d": "Beginner guide to the NSA's RE tool.", "tag": "guide", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "malware"},
+   {"n": "Detect-It-Easy", "u": "https://github.com/horsicq/Detect-It-Easy", "d": "Identify file types & packers.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"},
+   {"n": "MalwareTech Challenges", "u": "https://github.com/MalwareTech/Beginner-Reversing-Challenges", "d": "Beginner reversing challenges.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "malware"},
+   {"n": "Practical Malware Analysis Labs", "u": "https://github.com/mikesiko/PracticalMalwareAnalysis-Labs", "d": "Lab files for the classic PMA book.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "advanced", "top": "malware"},
+   {"n": "SensePost x86 Crash Course", "u": "https://sensepost.com/blogstatic/2014/01/SensePost_crash_course_in_x86_assembly-.pdf", "d": "Assembly fundamentals PDF.", "tag": "asm", "cost": "free", "fmt": "course", "lvl": "advanced", "top": "malware, reverse engineering"},
+   {"n": "Lena's Reversing for Newbies", "u": "https://forum.tuts4you.com/files/file/1307-lenas-reversing-for-newbies/", "d": "Classic beginner RE tutorial series.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "malware"},
+   {"n": "vx-underground", "u": "https://vx-underground.org/", "d": "Largest collection of malware papers & samples.", "tag": "archive", "cost": "free", "fmt": "list", "lvl": "advanced", "top": "malware"},
+   {"n": "awesome-malware-development", "u": "https://github.com/rootkit-io/awesome-malware-development", "d": "Maldev learning resources.", "tag": "mega list", "cost": "free", "fmt": "list", "lvl": "advanced", "top": "malware"},
+   {"n": "maldev-for-dummies", "u": "https://github.com/chvancooten/maldev-for-dummies", "d": "Intro course to malware development.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "malware"},
+   {"n": "cocomelonc blog", "u": "https://cocomelonc.github.io/", "d": "Hands-on malware-dev & RE write-ups.", "tag": "blog", "cost": "free", "fmt": "guide", "lvl": "advanced", "top": "malware"},
+   {"n": "0x00sec", "u": "https://0x00sec.org/", "d": "Community for RE, maldev & low-level security.", "tag": "community", "cost": "free", "fmt": "community", "lvl": "advanced", "top": "malware"},
+   {"n": "Paged Out!", "u": "https://pagedout.institute/", "d": "Free one-page technical security zine.", "tag": "zine", "cost": "free", "fmt": "guide", "lvl": "advanced", "top": "malware"},
+   {"n": "tmp.0ut", "u": "https://tmpout.sh/", "d": "Zine on ELF, RE & low-level hacking.", "tag": "zine", "cost": "free", "fmt": "guide", "lvl": "advanced", "top": "malware"},
+   {"n": "Cosmodium CyberSecurity", "u": "https://www.youtube.com/@CosmodiumCS", "d": "Malware-engineering video courses.", "tag": "video", "cost": "free", "fmt": "video", "lvl": "advanced", "top": "malware"},
+   {"n": "crackmes.one", "u": "https://crackmes.one/", "d": "Free crackmes to practice reverse engineering.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "advanced", "top": "malware"},
+   {"n": "begin.re", "u": "https://www.begin.re/", "d": "Free beginner reverse-engineering course.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "intermediate", "top": "malware"},
+   {"n": "RE for Beginners (book)", "u": "https://beginners.re/", "d": "Free 1000+ page RE book by Yurichev.", "tag": "book", "cost": "free", "fmt": "book", "lvl": "advanced", "top": "malware"},
+   {"n": "OALabs", "u": "https://www.youtube.com/@OALABS", "d": "Practical malware-RE videos & streams.", "tag": "video", "cost": "free", "fmt": "video", "lvl": "advanced", "top": "malware"},
+   {"n": "MalDev Academy", "u": "https://maldevacademy.com/", "d": "In-depth, structured malware development course.", "tag": "course", "cost": "paid", "fmt": "course", "lvl": "advanced", "top": "malware"},
+   {"n": "Zero2Automated", "u": "https://courses.zero2auto.com/", "d": "Advanced malware analysis & unpacking course.", "tag": "course", "cost": "paid", "fmt": "course", "lvl": "advanced", "top": "malware"},
+   {"n": "Ghidra", "u": "https://ghidra-sre.org/", "d": "The NSA's free reverse-engineering suite.", "tag": "tool", "pick": "pop", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"},
+   {"n": "x64dbg", "u": "https://x64dbg.com/", "d": "Open-source Windows debugger.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"},
+   {"n": "Rizin / radare2", "u": "https://rizin.re/", "d": "Open-source RE framework (powers Cutter).", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"},
+   {"n": "pwndbg", "u": "https://github.com/pwndbg/pwndbg", "d": "GDB plug-in for exploit development.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "advanced", "top": "malware"}
   ]},
-
- {id:"certs",num:"05",lbl:"PROVE IT",title:"Certifications & Exam Prep",
-  intro:"Certs open HR doors, especially for your first role. Here's how to prep without paying for a bootcamp.",
-  tip:"For breaking in: CompTIA Security+ or the free Google Cybersecurity Cert get past most HR filters. Don't over-invest in certs before you have hands-on skills.<br><b>Win a free voucher</b> by joining <a href=\"https://discord.gg/xkkq6FsyF\" target=\"_blank\" rel=\"noopener noreferrer\">OwlSec</a> and <a href=\"https://ig.me/m/sudochef\" target=\"_blank\" rel=\"noopener noreferrer\">FemmeTech</a> (for women) and make sure to be following <a href=\"https://www.instagram.com/sudochef/\" target=\"_blank\" rel=\"noopener noreferrer\">SudoChef</a> on all platforms to win!",
+{id:"certs",num:"05",lbl:"PROVE IT",title:"Certifications & Exam Prep",intro:"Certs open HR doors, especially for your first role. Here's how to prep without paying for a bootcamp.",tip:"For breaking in: CompTIA Security+ or the free Google Cybersecurity Cert get past most HR filters. Don't over-invest in certs before you have hands-on skills.<br><b>Win a free voucher</b> by joining <a href=\"https://discord.gg/xkkq6FsyF\" target=\"_blank\" rel=\"noopener noreferrer\">OwlSec</a> and <a href=\"https://ig.me/m/sudochef\" target=\"_blank\" rel=\"noopener noreferrer\">FemmeTech</a> (for women) and make sure to be following <a href=\"https://www.instagram.com/sudochef/\" target=\"_blank\" rel=\"noopener noreferrer\">SudoChef</a> on all platforms to win!",
   items:[
-   ["HTB · Start Here","https://academy.hackthebox.com/preview/certifications","CJCA — beginner cert, offense + defense. Every HTB cert has its own Academy path that teaches the whole exam.","htb","freepaid","rec"],
-   ["HTB · Pentesting & Red Team","https://academy.hackthebox.com/preview/certifications","CPTS · CWES · CWEE · CAPE (Active Directory) · CWPE (Wi-Fi) · COAE (AI red team).","htb","freepaid"],
-   ["HTB · Blue Team","https://academy.hackthebox.com/preview/certifications","CDSA (SOC) · CDEP (detection engineering).","htb","freepaid"],
-   ["ExamCompass","https://www.examcompass.com/","Free CompTIA practice tests (A+, Net+, Sec+).","practice"],
-   ["HTB CDSA Prep Track","https://app.hackthebox.com/tracks/CDSA-Preparation","Free prep track for the blue-team cert.","blue team"],
-   ["OffSec PEN-103 (KLCP)","https://www.offsec.com/courses/pen-103/","Free official Kali Linux course.","kali"],
-   ["ISC2 CC","https://www.isc2.org/certifications/cc","Entry cert — training & exam periodically free.","entry","","gem"],
-   ["ISACA Scholarships","https://www.isaca.org/","Recurring free cert scholarships.","scholarship"],
-   ["CertPreps Security+","https://certpreps.com/exams/secplus/","Free Security+ practice questions.","practice"],
-   ["Coursera Security+ SY0-701","https://www.coursera.org/learn/comptia-security-701","Free (audit) Security+ prep by Infosec.","comptia"],
-   ["Professor Messer","https://www.professormesser.com/","Free A+/Net+/Sec+ video courses.","video","","pop"],
-   ["Google Cybersecurity Cert","https://www.coursera.org/professional-certificates/google-cybersecurity","Beginner cert — audit free / financial aid.","entry"]
+   {"n": "HTB · Start Here", "u": "https://academy.hackthebox.com/preview/certifications", "d": "CJCA — beginner cert, offense + defense. Every HTB cert has its own Academy path that teaches the whole exam.", "tag": "htb", "pick": "rec", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "certs"},
+   {"n": "HTB · Pentesting & Red Team", "u": "https://academy.hackthebox.com/preview/certifications", "d": "CPTS · CWES · CWEE · CAPE (Active Directory) · CWPE (Wi-Fi) · COAE (AI red team).", "tag": "htb", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "certs"},
+   {"n": "HTB · Blue Team", "u": "https://academy.hackthebox.com/preview/certifications", "d": "CDSA (SOC) · CDEP (detection engineering).", "tag": "htb", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "certs"},
+   {"n": "ExamCompass", "u": "https://www.examcompass.com/", "d": "Free CompTIA practice tests (A+, Net+, Sec+).", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "certs"},
+   {"n": "HTB CDSA Prep Track", "u": "https://app.hackthebox.com/tracks/CDSA-Preparation", "d": "Free prep track for the blue-team cert.", "tag": "blue team", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "certs, detection"},
+   {"n": "OffSec PEN-103 (KLCP)", "u": "https://www.offsec.com/courses/pen-103/", "d": "Free official Kali Linux course.", "tag": "kali", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "certs"},
+   {"n": "ISC2 CC", "u": "https://www.isc2.org/certifications/cc", "d": "Entry cert from the makers of CISSP. The free program ended in May 2026, so training and exam are now paid.", "tag": "entry", "pick": "gem", "cost": "paid", "fmt": "course", "lvl": "beginner", "top": "certs"},
+   {"n": "ISACA Scholarships", "u": "https://www.isaca.org/", "d": "Recurring free cert scholarships.", "tag": "scholarship", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "certs, careers"},
+   {"n": "CertPreps Security+", "u": "https://certpreps.com/exams/secplus/", "d": "Free Security+ practice questions.", "tag": "practice", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "certs"},
+   {"n": "Professor Messer", "u": "https://www.professormesser.com/", "d": "Free A+/Net+/Sec+ video courses.", "tag": "video", "pick": "pop", "cost": "freepaid", "fmt": "video", "lvl": "beginner", "top": "certs"},
+   {"n": "Google Cybersecurity Cert", "u": "https://grow.google/certificates/cybersecurity/", "d": "Beginner cert with a 150+ company hiring network. \"70%+ positive career outcome\" ~Google", "tag": "entry", "cost": "freepaid", "fmt": "course", "lvl": "beginner", "top": "certs"}
   ]},
-
- {id:"creators",num:"",lbl:"STAY CURRENT",title:"Creators, Podcasts & News",
-  intro:"This list gets you started; these keep you going. Follow a few and security stops feeling like homework.",
+{id:"creators",num:"",lbl:"STAY CURRENT",title:"Creators, Podcasts & News",intro:"This list gets you started; these keep you going. Follow a few and security stops feeling like homework.",
   items:[
-   ["SudoChef","https://www.instagram.com/sudochef/","Your host — Owner of SheBuilds, She256, and FemmeTech founder... Content: News Cyber, AI, STEAM & Career. \"Engineer Your Best Life\" Follow me on <a href=\"https://www.instagram.com/sudochef/\" target=\"_blank\" rel=\"noopener noreferrer\">IG</a>, and follow for more FREE resources and giveaways EXCLUSIVELY on <a href=\"https://www.facebook.com/sud0chef/\" target=\"_blank\" rel=\"noopener noreferrer\">FB</a>.","founder","","gem"],
-   ["srhoe","https://www.instagram.com/srhoe/","Owner of OwlSec and FemmeTech co-pilot — Mega Star Content Creator in cyber, compsci, & community. Follow srhoe on <a href=\"https://www.instagram.com/srhoe/\" target=\"_blank\" rel=\"noopener noreferrer\">IG</a> and <a href=\"https://www.facebook.com/@srh0e\" target=\"_blank\" rel=\"noopener noreferrer\">FB</a>.","founder","","pop"],
-   ["Cyb3rMaddy","https://www.youtube.com/@Cyb3rMaddy","(Maddy) — a cybersecurity content creator and founder of HiveMind Academy. Check her out on <a href=\"https://www.instagram.com/cyb3rmaddy/\" target=\"_blank\" rel=\"noopener noreferrer\">IG</a>.","youtube"],
-   ["IppSec","https://www.youtube.com/@ippsec","HTB machine walkthroughs — legendary.","youtube","","rec"],
-   ["John Hammond","https://www.youtube.com/@_JohnHammond","Malware, CTFs & hands-on hacking.","youtube"],
-   ["LiveOverflow","https://www.youtube.com/@LiveOverflow","How hacks actually work, deep & clear.","youtube"],
-   ["NetworkChuck","https://www.youtube.com/@NetworkChuck","Networking & IT, beginner-friendly.","youtube"],
-   ["David Bombal","https://www.youtube.com/@davidbombal","Networking, Linux & cyber careers.","youtube"],
-   ["The Cyber Mentor","https://www.youtube.com/@TCMSecurityAcademy","Practical ethical hacking.","youtube"],
-   ["InsiderPhD","https://www.youtube.com/@InsiderPhD","Approachable bug bounty tutorials.","youtube"],
-   ["Black Hills InfoSec","https://www.youtube.com/@BlackHillsInformationSecurity","Free in-depth security webcasts.","youtube"],
-   ["Darknet Diaries","https://darknetdiaries.com/","True stories from the dark side of the net.","podcast"],
-   ["Malicious Life","https://malicious.life/","The history of cybersecurity, told well.","podcast"],
-   ["Risky Business","https://risky.biz/","Weekly security news & analysis.","podcast"],
-   ["Krebs on Security","https://krebsonsecurity.com/","Deep investigative security journalism.","news"],
-   ["BleepingComputer","https://www.bleepingcomputer.com/","Daily security & breach news.","news"],
-   ["The Hacker News","https://thehackernews.com/","Fast cybersecurity news.","news"],
-   ["tl;dr sec","https://tldrsec.com/","The best weekly AppSec newsletter.","newsletter"]
+   {"n": "SudoChef", "u": "https://www.instagram.com/sudochef/", "d": "Your host — Owner of SheBuilds, She256, and FemmeTech founder... Content: News Cyber, AI, STEAM & Career. \"Engineer Your Best Life\" Follow me on <a href=\"https://www.instagram.com/sudochef/\" target=\"_blank\" rel=\"noopener noreferrer\">IG</a>, and follow for more FREE resources and giveaways EXCLUSIVELY on <a href=\"https://www.facebook.com/sud0chef/\" target=\"_blank\" rel=\"noopener noreferrer\">FB</a>.", "tag": "founder", "pick": "gem", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "IppSec", "u": "https://www.youtube.com/@ippsec", "d": "HTB machine walkthroughs — legendary.", "tag": "youtube", "pick": "rec", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "srhoe", "u": "https://www.instagram.com/srhoe/", "d": "Owner of OwlSec and FemmeTech co-pilot — Mega Star Content Creator in cyber, compsci, & community. Follow srhoe on <a href=\"https://www.instagram.com/srhoe/\" target=\"_blank\" rel=\"noopener noreferrer\">IG</a> and <a href=\"https://www.facebook.com/@srh0e\" target=\"_blank\" rel=\"noopener noreferrer\">FB</a>.", "tag": "founder", "pick": "pop", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "Cyb3rMaddy", "u": "https://www.youtube.com/@Cyb3rMaddy", "d": "(Maddy) — a cybersecurity content creator and founder of HiveMind Academy. Check her out on <a href=\"https://www.instagram.com/cyb3rmaddy/\" target=\"_blank\" rel=\"noopener noreferrer\">IG</a>.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "InfoSec Pat", "u": "https://www.youtube.com/@InfoSecPat", "d": "Senior pentester, 23 years in IT. Career, certs and lab walkthroughs.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community, careers"},
+   {"n": "Day Cyberwox", "u": "https://www.youtube.com/@cyberwox", "d": "Security engineer at Amazon and founder of CyberWox Academy. Cloud security and detection walkthroughs.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "intermediate", "top": "community, cloud"},
+   {"n": "Lola Grace", "u": "https://www.instagram.com/lolalovestech/", "d": "Breaks down the many roles in cybersecurity so you can find yours.", "tag": "people", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community, careers"},
+   {"n": "John Hammond", "u": "https://www.youtube.com/@_JohnHammond", "d": "Malware, CTFs & hands-on hacking.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "LiveOverflow", "u": "https://www.youtube.com/@LiveOverflow", "d": "How hacks actually work, deep & clear.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "NetworkChuck", "u": "https://www.youtube.com/@NetworkChuck", "d": "Networking & IT, beginner-friendly.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "David Bombal", "u": "https://www.youtube.com/@davidbombal", "d": "Networking, Linux & cyber careers.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "The Cyber Mentor", "u": "https://www.youtube.com/@TCMSecurityAcademy", "d": "Practical ethical hacking.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "InsiderPhD", "u": "https://www.youtube.com/@InsiderPhD", "d": "Approachable bug bounty tutorials.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "Black Hills InfoSec", "u": "https://www.youtube.com/@BlackHillsInformationSecurity", "d": "Free in-depth security webcasts.", "tag": "youtube", "cost": "free", "fmt": "video", "lvl": "beginner", "top": "community"},
+   {"n": "Darknet Diaries", "u": "https://darknetdiaries.com/", "d": "True stories from the dark side of the net.", "tag": "podcast", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "Malicious Life", "u": "https://malicious.life/", "d": "The history of cybersecurity, told well.", "tag": "podcast", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "Risky Business", "u": "https://risky.biz/", "d": "Weekly security news & analysis.", "tag": "podcast", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "Krebs on Security", "u": "https://krebsonsecurity.com/", "d": "Deep investigative security journalism.", "tag": "news", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "BleepingComputer", "u": "https://www.bleepingcomputer.com/", "d": "Daily security & breach news.", "tag": "news", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "The Hacker News", "u": "https://thehackernews.com/", "d": "Fast cybersecurity news.", "tag": "news", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"},
+   {"n": "tl;dr sec", "u": "https://tldrsec.com/", "d": "The best weekly AppSec newsletter.", "tag": "newsletter", "cost": "free", "fmt": "community", "lvl": "beginner", "top": "community"}
   ]},
-
- {id:"privacy",num:"",lbl:"ALWAYS-ON",title:"Privacy, OPSEC & Safety",
-  intro:"Protecting yourself comes first. Lock down your own footprint before you poke at anyone else's.",
+{id:"privacy",num:"",lbl:"ALWAYS-ON",title:"Privacy, OPSEC & Safety",intro:"Protecting yourself comes first. Lock down your own footprint before you poke at anyone else's.",
   items:[
-   ["Privacy Guides","https://www.privacyguides.org/","Trusted, ad-free privacy tool recommendations.","guide","","rec"],
-   ["Proton Mail","https://proton.me/mail","Encrypted email, free tier.","email"],
-   ["Proton Pass","https://proton.me/pass","Free, open-source password manager.","passwords"],
-   ["Proton VPN","https://protonvpn.com/","Free VPN with no data cap.","vpn","","pop"],
-   ["default-password.info","https://default-password.info/","Database of device default credentials.","reference"],
-   ["TruffleHog Extension","https://chromewebstore.google.com/detail/trufflehog/ojpilaklfjcfpehafidhijapphckbbbo","Browser secret-scanning extension.","tool"],
-   ["NCMEC Take It Down","https://takeitdown.ncmec.org/","Help remove non-consensual intimate images.","safety"],
-   ["Cloudflare: Lava-Lamp Encryption","https://www.cloudflare.com/learning/ssl/lava-lamp-encryption/","How randomness & SSL actually work.","explainer"],
-   ["EFF Surveillance Self-Defense","https://ssd.eff.org/","Free guides to protect yourself from online surveillance.","guide","","gem"]
+   {"n": "Privacy Guides", "u": "https://www.privacyguides.org/", "d": "Trusted, ad-free privacy tool recommendations.", "tag": "guide", "pick": "rec", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "privacy"},
+   {"n": "Proton Mail", "u": "https://proton.me/mail", "d": "Encrypted email, free tier.", "tag": "email", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "privacy, osint"},
+   {"n": "Proton Pass", "u": "https://proton.me/pass", "d": "Free, open-source password manager.", "tag": "passwords", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "privacy, passwords"},
+   {"n": "Proton VPN", "u": "https://protonvpn.com/", "d": "Free VPN with no data cap.", "tag": "vpn", "pick": "pop", "cost": "freepaid", "fmt": "tool", "lvl": "beginner", "top": "privacy"},
+   {"n": "default-password.info", "u": "https://default-password.info/", "d": "Database of device default credentials.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "privacy"},
+   {"n": "TruffleHog Extension", "u": "https://chromewebstore.google.com/detail/trufflehog/ojpilaklfjcfpehafidhijapphckbbbo", "d": "Browser secret-scanning extension.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "privacy"},
+   {"n": "NCMEC Take It Down", "u": "https://takeitdown.ncmec.org/", "d": "Help remove non-consensual intimate images.", "tag": "safety", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "privacy"},
+   {"n": "Cloudflare: Lava-Lamp Encryption", "u": "https://www.cloudflare.com/learning/ssl/lava-lamp-encryption/", "d": "How randomness & SSL actually work.", "tag": "explainer", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "privacy"},
+   {"n": "EFF Surveillance Self-Defense", "u": "https://ssd.eff.org/", "d": "Free guides to protect yourself from online surveillance.", "tag": "guide", "pick": "gem", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "privacy"}
   ]},
-
- {id:"ai",num:"",lbl:"EMERGING",title:"AI Security",
-  intro:"Securing and attacking AI/LLM systems is the newest frontier — worth watching as it becomes its own career track.",
+{id:"ai",num:"",lbl:"EMERGING",title:"AI Security",intro:"Securing and attacking AI/LLM systems is the newest frontier — worth watching as it becomes its own career track.",
   items:[
-   ["Gray Swan Arena","https://app.grayswan.ai/arena","AI red-teaming challenges with real prizes — plus a weekly Proving Ground.","ai red team","partner","rec"],
-   ["Gandalf by Lakera","https://gandalf.lakera.ai/","Trick the AI into revealing its password — the classic prompt-injection game.","game","featured","pop"],
-   ["HarmBench","https://www.harmbench.org/","Framework for automated LLM red teaming.","framework"],
-   ["Embrace The Red","https://embracethered.com/blog/","Leading blog on AI/prompt-injection attacks.","blog"],
-   ["joey-melo payloads","https://github.com/joey-melo/payloads","Payloads for AI red teaming & beyond.","payloads"],
-   ["free-llm-api-resources","https://github.com/cheahjs/free-llm-api-resources","Where to get free LLM API access.","apis"],
-   ["OSAI Notes & Research", "https://kongsec.github.io/OSAINotesResearch/", "22 study modules on AI red teaming: prompt injection, RAG, agents.", "ai red team","","gem"],
-   ["OWASP Top 10 for LLM Apps", "https://genai.owasp.org/llm-top-10/", "The top 10 security risks for LLM & GenAI apps (2025).", "reference"],
-   ["MITRE ATLAS", "https://atlas.mitre.org/", "ATT&CK-style knowledge base of attacks on AI systems.", "framework"]
+   {"n": "Gray Swan Arena", "u": "https://app.grayswan.ai/arena", "d": "AI red-teaming challenges with real prizes — plus a weekly Proving Ground.", "tag": "ai red team", "pick": "rec", "badge": "partner", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "ai"},
+   {"n": "Gandalf by Lakera", "u": "https://gandalf.lakera.ai/", "d": "Trick the AI into revealing its password — the classic prompt-injection game.", "tag": "game", "pick": "pop", "badge": "featured", "cost": "free", "fmt": "ctf", "lvl": "intermediate", "top": "ai"},
+   {"n": "HarmBench", "u": "https://www.harmbench.org/", "d": "Framework for automated LLM red teaming.", "tag": "framework", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "ai"},
+   {"n": "Embrace The Red", "u": "https://embracethered.com/blog/", "d": "Leading blog on AI/prompt-injection attacks.", "tag": "blog", "cost": "free", "fmt": "guide", "lvl": "intermediate", "top": "ai"},
+   {"n": "joey-melo payloads", "u": "https://github.com/joey-melo/payloads", "d": "Payloads for AI red teaming & beyond.", "tag": "payloads", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "ai"},
+   {"n": "free-llm-api-resources", "u": "https://github.com/cheahjs/free-llm-api-resources", "d": "Where to get free LLM API access.", "tag": "apis", "cost": "free", "fmt": "list", "lvl": "intermediate", "top": "ai, web"},
+   {"n": "OSAI Notes & Research", "u": "https://kongsec.github.io/OSAINotesResearch/", "d": "22 study modules on AI red teaming: prompt injection, RAG, agents.", "tag": "ai red team", "pick": "gem", "cost": "free", "fmt": "lab", "lvl": "intermediate", "top": "ai"},
+   {"n": "OWASP Top 10 for LLM Apps", "u": "https://genai.owasp.org/llm-top-10/", "d": "The top 10 security risks for LLM & GenAI apps (2025).", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "ai"},
+   {"n": "MITRE ATLAS", "u": "https://atlas.mitre.org/", "d": "ATT&CK-style knowledge base of attacks on AI systems.", "tag": "framework", "cost": "free", "fmt": "reference", "lvl": "intermediate", "top": "ai"}
   ]},
-
- {id:"tools",num:"",lbl:"ALWAYS-ON",title:"Dev Tools & Utilities",
-  intro:"The everyday software that makes the rest of this easier — note-taking, diagrams, dev environments, references.",
+{id:"tools",num:"",lbl:"ALWAYS-ON",title:"Dev Tools & Utilities",intro:"The everyday software that makes the rest of this easier — note-taking, diagrams, dev environments, references.",
   items:[
-   ["secureyour.sh","https://secureyour.sh/","Developer security guide by SudoChef — build like you're the target. Because you are.","guide","sudochef","rec"],
-   ["Obsidian","https://obsidian.md/","Free local-first notes — great for a hacking wiki.","notes","","pop"],
-   ["draw.io","https://www.drawio.com/","Free diagramming for networks & flows.","diagrams"],
-   ["Realtime Colors","https://www.realtimecolors.com/","Preview color palettes on a real layout.","design"],
-   ["21st.dev","https://21st.dev/","Community UI components for building.","ui"],
-   ["PyCharm / JetBrains","https://www.jetbrains.com/pycharm/","Free Python IDE (Community).","ide"],
-   ["MS Free Dev VMs","https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/","Free Windows VMs for your lab.","vm"],
-   ["StationX Ports Cheat Sheet","https://www.stationx.net/common-ports-cheat-sheet/","Common ports & protocols reference.","reference"],
-   ["public-apis","https://github.com/public-apis/public-apis","Huge list of free public APIs.","apis"],
-   ["free-for.dev","https://free-for.dev/","Free tiers of dev services, all in one place.","mega list","","gem"],
-   ["GitHub Student Pack","https://education.github.com/pack","Tons of free tools if you're a student.","perks"],
-   ["Animagraffs","https://animagraffs.com/","Animated infographics of how things work.","learning"],
-   ["THC Tips & Tricks","https://tips.hackerschoice.org/","Single-page Linux/SSH/CLI cheat sheet.","cheatsheet"],
-   ["Handy","https://handy.computer/","Free, local, open-source speech-to-text.","tool"],
-   ["iFixit","https://www.ifixit.com/","Free repair guides for devices.","hardware"]
+   {"n": "secureyour.sh", "u": "https://secureyour.sh/", "d": "Developer security guide by SudoChef — build like you're the target. Because you are.", "tag": "guide", "pick": "rec", "badge": "sudochef", "cost": "free", "fmt": "guide", "lvl": "beginner", "top": "dev tools"},
+   {"n": "Obsidian", "u": "https://obsidian.md/", "d": "Free local-first notes — great for a hacking wiki.", "tag": "notes", "pick": "pop", "cost": "freepaid", "fmt": "reference", "lvl": "beginner", "top": "dev tools"},
+   {"n": "draw.io", "u": "https://www.drawio.com/", "d": "Free diagramming for networks & flows.", "tag": "diagrams", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools"},
+   {"n": "Realtime Colors", "u": "https://www.realtimecolors.com/", "d": "Preview color palettes on a real layout.", "tag": "design", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools"},
+   {"n": "21st.dev", "u": "https://21st.dev/", "d": "Community UI components for building.", "tag": "ui", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools"},
+   {"n": "PyCharm / JetBrains", "u": "https://www.jetbrains.com/pycharm/", "d": "Free Python IDE (Community).", "tag": "ide", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools"},
+   {"n": "MS Free Dev VMs", "u": "https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/", "d": "Free Windows VMs for your lab.", "tag": "vm", "cost": "free", "fmt": "lab", "lvl": "beginner", "top": "dev tools"},
+   {"n": "StationX Ports Cheat Sheet", "u": "https://www.stationx.net/common-ports-cheat-sheet/", "d": "Common ports & protocols reference.", "tag": "reference", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "dev tools"},
+   {"n": "public-apis", "u": "https://github.com/public-apis/public-apis", "d": "Huge list of free public APIs.", "tag": "apis", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools, web"},
+   {"n": "free-for.dev", "u": "https://free-for.dev/", "d": "Free tiers of dev services, all in one place.", "tag": "mega list", "pick": "gem", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "dev tools"},
+   {"n": "GitHub Student Pack", "u": "https://education.github.com/pack", "d": "Tons of free tools if you're a student.", "tag": "perks", "cost": "free", "fmt": "list", "lvl": "beginner", "top": "dev tools"},
+   {"n": "Animagraffs", "u": "https://animagraffs.com/", "d": "Animated infographics of how things work.", "tag": "learning", "cost": "free", "fmt": "course", "lvl": "beginner", "top": "dev tools"},
+   {"n": "THC Tips & Tricks", "u": "https://tips.hackerschoice.org/", "d": "Single-page Linux/SSH/CLI cheat sheet.", "tag": "cheatsheet", "cost": "free", "fmt": "reference", "lvl": "beginner", "top": "dev tools"},
+   {"n": "Handy", "u": "https://handy.computer/", "d": "Free, local, open-source speech-to-text.", "tag": "tool", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools"},
+   {"n": "iFixit", "u": "https://www.ifixit.com/", "d": "Free repair guides for devices.", "tag": "hardware", "cost": "free", "fmt": "tool", "lvl": "beginner", "top": "dev tools, hardware"}
   ]},
-
- {id:"web3",num:"",lbl:"SPECIALTY",title:"Web3 & Smart Contract Security",
-  intro:"Auditing smart contracts is a lucrative niche. Start here only after you're comfortable with programming and security basics.",
+{id:"web3",num:"",lbl:"SPECIALTY",title:"Web3 & Smart Contract Security",intro:"Auditing smart contracts is a lucrative niche. Start here only after you're comfortable with programming and security basics.",
   items:[
-   ["Alchemy University","https://www.alchemy.com/university","Free web3 / Solidity dev courses.","course"],
-   ["Secureum","https://secureum.substack.com/","Smart-contract security bootcamp material.","course"],
-   ["Ethernaut","https://ethernaut.openzeppelin.com/","CTF-style smart-contract hacking game.","ctf","","rec"],
-   ["Damn Vulnerable DeFi","https://www.damnvulnerabledefi.xyz/","DeFi exploitation wargame.","wargame","","gem"],
-   ["DeFiHackLabs", "https://github.com/SunWeb3Sec/DeFiHackLabs", "Reproduce real DeFi hacks step by step with Foundry.", "labs"],
-   ["Immunefi", "https://immunefi.com/", "The main bug bounty platform for crypto & smart contracts.", "platform","","pop"]
+   {"n": "Alchemy University", "u": "https://www.alchemy.com/university", "d": "Free web3 / Solidity dev courses.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "advanced", "top": "web3"},
+   {"n": "Secureum", "u": "https://secureum.substack.com/", "d": "Smart-contract security bootcamp material.", "tag": "course", "cost": "free", "fmt": "course", "lvl": "advanced", "top": "web3"},
+   {"n": "Ethernaut", "u": "https://ethernaut.openzeppelin.com/", "d": "CTF-style smart-contract hacking game.", "tag": "ctf", "pick": "rec", "cost": "free", "fmt": "ctf", "lvl": "advanced", "top": "web3"},
+   {"n": "Damn Vulnerable DeFi", "u": "https://www.damnvulnerabledefi.xyz/", "d": "DeFi exploitation wargame.", "tag": "wargame", "pick": "gem", "cost": "free", "fmt": "ctf", "lvl": "advanced", "top": "web3"},
+   {"n": "DeFiHackLabs", "u": "https://github.com/SunWeb3Sec/DeFiHackLabs", "d": "Reproduce real DeFi hacks step by step with Foundry.", "tag": "labs", "cost": "free", "fmt": "lab", "lvl": "advanced", "top": "web3"},
+   {"n": "Immunefi", "u": "https://immunefi.com/", "d": "The main bug bounty platform for crypto & smart contracts.", "tag": "platform", "pick": "pop", "cost": "free", "fmt": "lab", "lvl": "advanced", "top": "web3"}
   ]}
 ];
 
@@ -877,24 +870,26 @@ DATA.forEach(function(s){
   if(s.tip) sec.appendChild(el('div','tip',BULB+'<div><b>Tip —</b> '+s.tip+'</div>'));
   var grid=el('div','grid');
   var adv=(s.id==='malware'||s.id==='redteam');
-  var items=s.items.map(function(x,i){return [x,i];}).sort(function(a,b){return (b[0][5]?1:0)-(a[0][5]?1:0)||a[1]-b[1];}).map(function(x){return x[0];});
+  var items=s.items.map(function(x,i){return [x,i];}).sort(function(a,b){return (b[0].pick?1:0)-(a[0].pick?1:0)||a[1]-b[1];}).map(function(x){return x[0];});
   items.forEach(function(it){
     total++;
-    var rich=/<a\s/i.test(it[2]);
+    var rich=/<a\s/i.test(it.d);
     var a=el(rich?'div':'a','card'+(adv?' adv':'')+(rich?' rich':''));
-    if(!rich){a.href=it[1];a.target='_blank';a.rel='noopener noreferrer';}
-    a.setAttribute('data-s',(it[0]+' '+it[2].replace(/<[^>]+>/g,'')+' '+(it[3]||'')+' '+(it[4]||'')+' '+s.title).toLowerCase());
+    if(!rich){a.href=it.u;a.target='_blank';a.rel='noopener noreferrer';}
+    a.setAttribute('data-s',(it.n+' '+it.d.replace(/<[^>]+>/g,'')+' '+(it.tag||'')+' '+(it.fmt||'')+' '+(it.top||'')+' '+s.title).toLowerCase());
+    /* hidden tags for filters and the finder (not shown on the card) */
+    a.setAttribute('data-fmt',it.fmt||'');a.setAttribute('data-lvl',it.lvl||'');a.setAttribute('data-cost',it.cost||'');a.setAttribute('data-top',it.top||'');
     var badges='';
-    if(it[5]&&PICK[it[5]]) badges+='<span class="tg pick">'+PICK[it[5]]+'</span>';
-    if(it[3]) badges+='<span class="tg">'+it[3]+'</span>';
-    if(it[4]==='paid') badges+='<span class="tg paid">paid</span>';
-    if(it[4]==='freepaid') badges+='<span class="tg">some free</span><span class="tg paid">some paid</span>';
-    if(it[4]==='partner') badges+='<span class="tg partner">partner</span>';
-    if(it[4]==='sudochef') badges+='<span class="tg partner">featured by SudoChef</span>';
-    if(it[4]==='partner'||it[4]==='featured'||it[4]==='sudochef') a.classList.add('hl');
-    var nm=rich?'<a class="main" href="'+it[1]+'" target="_blank" rel="noopener noreferrer">'+it[0]+'</a>':'<span>'+it[0]+'</span>';
+    if(it.pick&&PICK[it.pick]) badges+='<span class="tg pick">'+PICK[it.pick]+'</span>';
+    if(it.tag) badges+='<span class="tg">'+it.tag+'</span>';
+    if(it.cost==='paid') badges+='<span class="tg paid">Paid</span>';
+    if(it.cost==='freepaid') badges+='<span class="tg fp">Free + Paid Option</span>';
+    if(it.badge==='partner') badges+='<span class="tg partner">partner</span>';
+    if(it.badge==='sudochef') badges+='<span class="tg partner">featured by SudoChef</span>';
+    if(it.badge) a.classList.add('hl');
+    var nm=rich?'<a class="main" href="'+it.u+'" target="_blank" rel="noopener noreferrer">'+it.n+'</a>':'<span>'+it.n+'</span>';
     a.innerHTML='<div class="nm">'+nm+ARROW+'</div>'+
-                '<div class="bl">'+it[2]+'</div>'+
+                '<div class="bl">'+it.d+'</div>'+
                 (badges?'<div class="tags">'+badges+'</div>':'');
     grid.appendChild(a);
   });
@@ -920,7 +915,10 @@ var ROUND=Math.floor(total/10)*10+'+';
 shown.textContent=ROUND; document.getElementById('shownlbl').textContent='resources';
 document.getElementById('ct-sub').textContent=ROUND;
 document.getElementById('ct-hero').textContent=ROUND+' resources mostly free';
-document.getElementById('ct-foot').textContent=ROUND+' free resources · vetted November 2026';
+/* last reviewed date: change it here once a month */
+var REVIEWED={short:'Dec 2026',long:'December 2026'};
+document.getElementById('ct-rev').textContent='last reviewed '+REVIEWED.short;
+document.getElementById('ct-foot').textContent=ROUND+' free resources · vetted '+REVIEWED.long;
 
 /* ---- top picks: show each section's picks, "View all" opens the rest ---- */
 var LIMIT=3;
@@ -987,7 +985,7 @@ q.addEventListener('input',function(){document.body.classList.toggle('searching'
 })();
 /* ---- SudoChef Roadmaps (featured card) ---- */
 (function(){
-var RM=[
+var RM=window.SRM=[
  {id:'base',ic:'🧂',name:'Before you start: Foundations',sub:'Shared basics for every roadmap',steps:[
   ['HTB Academy: Information Security Foundations','https://www.hackthebox.com/hacker/htb-for-beginners','Start here. A free beginner path, plus 200 free Cubes for HTB Academy when you sign up.'],
   ['Networking: Cisco Networking Basics','https://www.netacad.com/courses/networking/networking-basics','How devices talk: IP, ports, routing, and DNS.'],
@@ -999,7 +997,6 @@ var RM=[
  ]},
  {id:'soc',ic:'🛡️',name:'SOC Analyst',sub:'Watch, detect, and respond (blue team)',steps:[
   ['Practical Networking','https://www.practicalnetworking.net/','Packets and protocols, at the depth an analyst needs.'],
-  ['Professor Messer','https://www.professormesser.com/','Security+ level concepts, which most SOC postings ask for.'],
   ['TryHackMe: SOC Level 1','https://tryhackme.com/','Guided, hands-on SOC labs.'],
   ['Splunk (Free)','https://www.splunk.com/en_us/download/splunk-enterprise.html','Learn to search logs in a real SIEM.'],
   ['MITRE ATT&CK','https://attack.mitre.org/','The shared map of attacker techniques.'],
@@ -1013,6 +1010,20 @@ var RM=[
   ['3','Experienced',[['CompTIA CySA+','https://www.comptia.org/en/certifications/cybersecurity-analyst/','n']],'Easier exam than OSCP or CPTS, but CompTIA recommends about 4 years of experience first.']
  ],jobs:'SOC Analyst (Tier 1–2), Security Analyst, Incident Responder, Threat Intel Analyst',sec:'Government and defense, healthcare, finance, and MSSPs (companies that run SOCs for clients)',
  quote:'<b>SudoChef\'s note:</b> From my experience, Cisco networking is in most hospitals, many government buildings, and some universities. If you want to defend those places, you\'ll be protecting Cisco gear, so knowing how it works and how it gets attacked puts you ahead of other applicants.'},
+ {id:'osint',ic:'🔎',name:'OSINT Investigator',sub:'Find answers in public information',steps:[
+  ['EFF Surveillance Self-Defense','https://ssd.eff.org/','Protect yourself while you investigate.'],
+  ['OSINT Framework','https://osintframework.com/','A map of OSINT tools by category.'],
+  ['Google Dorking by SudoChef','https://github.com/commit-issues/google-dorking','Make search engines do the digging: Google, Bing, Yandex, Shodan, and GitHub.'],
+  ['Bellingcat Toolkit','https://bellingcat.gitbook.io/toolkit','The tools investigators actually use.'],
+  ['Sherlock','https://github.com/sherlock-project/sherlock','Find a username across hundreds of sites.'],
+  ['Wayback Machine','https://web.archive.org/','See what a page said before it changed.'],
+  ['crt.sh + Shodan','https://crt.sh/','Map domains and internet-facing devices. <a href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer">Shodan</a>'],
+  ['OSINT At Home','https://www.youtube.com/playlist?list=PLrFPX1Vfqk3ehZKSFeb9pVIHqxqrNW8Sy','Short video walkthroughs of real techniques.']
+ ],pf:'Write up a practice investigation on a fictional or consenting target, with sources for every claim.',
+ lad:[
+  ['1','Hands-on',[['TCM PORP','https://certifications.tcm-sec.com/porp/','h']],'A practical exam: you investigate and write a report. TCM offers 20% off for service members.'],
+  ['2','Advanced',[['GIAC GOSI','https://www.giac.org/certification/gosi','n']],'The best-known OSINT cert. It\'s expensive, so it\'s often employer-paid.']
+ ],jobs:'OSINT Analyst, Threat Intelligence Analyst, Investigator, Due Diligence Analyst',sec:'Law enforcement, journalism, corporate security, and government'},
  {id:'cloud',ic:'☁️',name:'Cloud Security',sub:'Secure AWS, Azure, and Kubernetes',steps:[
   ['AWS Skill Builder','https://skillbuilder.aws/','Free AWS fundamentals from the source.'],
   ['Microsoft Learn','https://learn.microsoft.com/en-us/training/','Free Azure and security training paths.'],
@@ -1028,33 +1039,36 @@ var RM=[
   ['2','Concepts',[['CCSK','https://cloudsecurityalliance.org/education/ccsk','n']],'Cloud security that applies to any provider.'],
   ['3','Specialist',[['AWS Security Specialty','https://aws.amazon.com/certification/certified-security-specialty/','v']],'A well-known cloud security cert for AWS-heavy employers.']
  ],jobs:'Cloud Security Engineer, Cloud Security Analyst, DevSecOps Engineer',sec:'Tech and SaaS, finance, and any company that runs on AWS or Azure'},
- {id:'ai',ic:'🤖',name:'AI Red Teaming',sub:'Break LLMs and AI systems, safely',steps:[
-  ['CS50P — Python','https://cs50.harvard.edu/python/','Most AI tooling is Python.'],
-  ['OWASP Top 10 for LLM Apps','https://genai.owasp.org/llm-top-10/','The most common ways AI apps go wrong.'],
-  ['MITRE ATLAS','https://atlas.mitre.org/','ATT&CK, but for attacks on AI.'],
-  ['Gandalf by Lakera','https://gandalf.lakera.ai/','A free prompt injection game.'],
-  ['HackTricks AI','https://ai.hacktricks.wiki/','A reference of AI attack techniques.'],
-  ['OSAI Notes & Research','https://kongsec.github.io/OSAINotesResearch/','22 study modules on AI red teaming.'],
-  ['HarmBench','https://www.harmbench.org/','How researchers test AI safety at scale.'],
-  ['Gray Swan Arena','https://app.grayswan.ai/arena','Compete in live AI red-teaming challenges.']
- ],pf:'Publish your findings: prompts that worked, why they worked, and how to defend against them.',
+ {id:'bb',ic:'🐞',name:'Bug Bounty',sub:'Find web bugs and get paid',steps:[
+  ['OWASP Top 10','https://owasp.org/www-project-top-ten/','The most common web vulnerabilities.'],
+  ['PortSwigger Web Academy','https://portswigger.net/web-security','The best free web hacking course.'],
+  ['Burp Suite Community / Caido','https://portswigger.net/burp/communitydownload','Intercept and modify web traffic. <a href="https://caido.io/" target="_blank" rel="noopener noreferrer">Caido</a>'],
+  ['Hacker101','https://www.hacker101.com/','Free lessons and CTFs from HackerOne.'],
+  ['bugbounty.info + katana','https://bugbounty.info/','Recon methodology, plus a crawler. <a href="https://github.com/projectdiscovery/katana" target="_blank" rel="noopener noreferrer">katana</a>'],
+  ['Web App Pentest Checklist','https://hunter-zone.github.io/checklist/Checklist/Web-App-Pentest-Checklist.html','Make sure you never skip a test.'],
+  ['HackerOne Reports','https://github.com/reddelexc/hackerone-reports','Learn from reports that got paid.'],
+  ['Bugcrowd University → HackerOne / Bugcrowd','https://www.bugcrowd.com/resources/levelup/bugcrowd-university/','Then pick a program and start hunting. <a href="https://www.hackerone.com/" target="_blank" rel="noopener noreferrer">HackerOne</a> · <a href="https://www.bugcrowd.com/" target="_blank" rel="noopener noreferrer">Bugcrowd</a>']
+ ],pf:'Keep a public list of the bugs you\'ve reported (with no sensitive details) and your write-ups of practice labs.',
  lad:[
-  ['1','Hands-on',[['HTB COAE','https://www.hackthebox.com/blog/htb-coae-announcement','h']],'This field is new, so there\'s no standard cert yet. Your portfolio matters most.']
- ],jobs:'AI Red Teamer, AI Security Researcher, LLM Security Engineer',sec:'AI labs, big tech, security consultancies, and government AI safety programs'},
- {id:'osint',ic:'🔎',name:'OSINT Investigator',sub:'Find answers in public information',steps:[
-  ['OSINT Framework','https://osintframework.com/','A map of OSINT tools by category.'],
-  ['Google Dorking by SudoChef','https://github.com/commit-issues/google-dorking','Make search engines do the digging: Google, Bing, Yandex, Shodan, and GitHub.'],
-  ['Bellingcat Toolkit','https://bellingcat.gitbook.io/toolkit','The tools investigators actually use.'],
-  ['Sherlock','https://github.com/sherlock-project/sherlock','Find a username across hundreds of sites.'],
-  ['Wayback Machine','https://web.archive.org/','See what a page said before it changed.'],
-  ['crt.sh + Shodan','https://crt.sh/','Map domains and internet-facing devices. <a href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer">Shodan</a>'],
-  ['OSINT At Home','https://www.youtube.com/playlist?list=PLrFPX1Vfqk3ehZKSFeb9pVIHqxqrNW8Sy','Short video walkthroughs of real techniques.'],
-  ['EFF Surveillance Self-Defense','https://ssd.eff.org/','Protect yourself while you investigate.']
- ],pf:'Write up a practice investigation on a fictional or consenting target, with sources for every claim.',
+  ['1','Hands-on',[['HTB CWES','https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist','h']],'A practical web exploitation exam.'],
+  ['2','Advanced',[['BSCP','https://portswigger.net/web-security/certification','h']],'From the makers of Burp, and respected by web hunters.']
+ ],jobs:'Bug Bounty Hunter, Application Security Engineer, Web Pentester',sec:'Anywhere. Programs pay for bugs, not certs, and certs help when you apply for AppSec jobs.'},
+ {id:'dev',ic:'🔐',name:'Secure Coding / Dev',sub:'Build software that holds up to attackers',steps:[
+  ['CS50P — Python','https://cs50.harvard.edu/python/','Learn to code well before you learn to code securely.'],
+  ['GitGud','https://gitmastery.me/','Git and GitHub, the way teams actually use them.'],
+  ['OWASP Top 10','https://owasp.org/www-project-top-ten/','The mistakes attackers look for first.'],
+  ['secureyour.sh by SudoChef','https://secureyour.sh/','Build like you\'re the target. Because you are.'],
+  ['OWASP Cheat Sheets','https://cheatsheetseries.owasp.org/','Quick, practical fixes for each kind of flaw.'],
+  ['PortSwigger Web Academy','https://portswigger.net/web-security','See how the attacks work, so you know what you\'re defending against.'],
+  ['OWASP Juice Shop','https://owasp.org/www-project-juice-shop/','Break a deliberately insecure app, then think about how you\'d fix it.'],
+  ['TruffleHog','https://github.com/trufflesecurity/trufflehog','Scan your repos for leaked keys and passwords.'],
+  ['OWASP WSTG','https://owasp.org/www-project-web-security-testing-guide/','Test your own app the way a pentester would.']
+ ],pf:'Take one of your own projects, run it through the secureyour.sh checklist, fix what you find, and write up the before and after on GitHub.',
  lad:[
-  ['1','Hands-on',[['TCM PORP','https://certifications.tcm-sec.com/porp/','h']],'A practical exam: you investigate and write a report. TCM offers 20% off for service members.'],
-  ['2','Advanced',[['GIAC GOSI','https://www.giac.org/certification/gosi','n']],'The best-known OSINT cert. It\'s expensive, so it\'s often employer-paid.']
- ],jobs:'OSINT Analyst, Threat Intelligence Analyst, Investigator, Due Diligence Analyst',sec:'Law enforcement, journalism, corporate security, and government'},
+  ['1','Hands-on',[['HTB CWES','https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist','h']],'Learn web attacks hands-on, so you know what to defend against.'],
+  ['2','Mid-level',[['Practical DevSecOps CDP','https://www.practical-devsecops.com/certified-devsecops-professional/','h']],'A hands-on exam where you secure a real build pipeline.'],
+  ['★','Experienced',[['ISC2 CSSLP','https://www.isc2.org/certifications/csslp','n']],'Needs four years of secure software experience. You can pass the exam first and earn the experience after.']
+ ],jobs:'Application Security Engineer, Secure Software Developer, DevSecOps Engineer, Product Security Engineer',sec:'Any company that ships software: SaaS and big tech, fintech, healthcare, and government contractors'},
  {id:'pt',ic:'🗡️',name:'Pentester',sub:'Hack systems with permission, then report',steps:[
   ['OverTheWire','https://overthewire.org/wargames/','Linux skills, through games.'],
   ['HTB Academy','https://academy.hackthebox.com/','Structured pentesting modules.'],
@@ -1073,24 +1087,26 @@ var RM=[
   ['3','Mid-level',[['HTB CPTS','https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist','h'],['OSCP+','https://www.offsec.com/courses/pen-200/','h']],'OSCP and CPTS are proof, and a flex amongst some crowds. In the real world, though, OSCP is considered the most universally recognized mid-level certification, appearing as a requirement in most penetration tester job postings globally.'],
   ['★','Expert · beyond entry',[['HTB CAPE','https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert','h'],['OSEP','https://www.offsec.com/courses/pen-300/','h'],['OSWE','https://www.offsec.com/courses/web-300/','h'],['OSED','https://www.offsec.com/courses/exp-301/','h'],['GIAC GXPN','https://www.giac.org/certification/gxpn','n'],['OSEE','https://www.offsec.com/courses/exp-401/','h']],'For after OSCP. Pass OSEP, OSWE, and OSED to earn OSCE³. OSEE is OffSec\'s hardest.','xp']
  ],jobs:'Penetration Tester, Red Team Operator, Security Consultant',sec:'Consultancies, government and defense contractors, finance, and big tech'},
- {id:'bb',ic:'🐞',name:'Bug Bounty',sub:'Find web bugs and get paid',steps:[
-  ['PortSwigger Web Academy','https://portswigger.net/web-security','The best free web hacking course.'],
-  ['OWASP Top 10','https://owasp.org/www-project-top-ten/','The most common web vulnerabilities.'],
-  ['Burp Suite Community / Caido','https://portswigger.net/burp/communitydownload','Intercept and modify web traffic. <a href="https://caido.io/" target="_blank" rel="noopener noreferrer">Caido</a>'],
-  ['Hacker101','https://www.hacker101.com/','Free lessons and CTFs from HackerOne.'],
-  ['bugbounty.info + katana','https://bugbounty.info/','Recon methodology, plus a crawler. <a href="https://github.com/projectdiscovery/katana" target="_blank" rel="noopener noreferrer">katana</a>'],
-  ['Web App Pentest Checklist','https://hunter-zone.github.io/checklist/Checklist/Web-App-Pentest-Checklist.html','Make sure you never skip a test.'],
-  ['HackerOne Reports','https://github.com/reddelexc/hackerone-reports','Learn from reports that got paid.'],
-  ['Bugcrowd University → HackerOne / Bugcrowd','https://www.bugcrowd.com/resources/levelup/bugcrowd-university/','Then pick a program and start hunting. <a href="https://www.hackerone.com/" target="_blank" rel="noopener noreferrer">HackerOne</a> · <a href="https://www.bugcrowd.com/" target="_blank" rel="noopener noreferrer">Bugcrowd</a>']
- ],pf:'Keep a public list of the bugs you\'ve reported (with no sensitive details) and your write-ups of practice labs.',
+ {id:'ai',ic:'🤖',name:'AI Red Teaming',sub:'Break LLMs and AI systems, safely',steps:[
+  ['CS50P — Python','https://cs50.harvard.edu/python/','Most AI tooling is Python.'],
+  ['OWASP Top 10 for LLM Apps','https://genai.owasp.org/llm-top-10/','The most common ways AI apps go wrong.'],
+  ['MITRE ATLAS','https://atlas.mitre.org/','ATT&CK, but for attacks on AI.'],
+  ['Gandalf by Lakera','https://gandalf.lakera.ai/','A free prompt injection game.'],
+  ['HackTricks AI','https://ai.hacktricks.wiki/','A reference of AI attack techniques.'],
+  ['OSAI Notes & Research','https://kongsec.github.io/OSAINotesResearch/','22 study modules on AI red teaming.'],
+  ['HarmBench','https://www.harmbench.org/','How researchers test AI safety at scale.'],
+  ['Gray Swan Arena','https://app.grayswan.ai/arena','Compete in live AI red-teaming challenges.']
+ ],pf:'Publish your findings: prompts that worked, why they worked, and how to defend against them.',
  lad:[
-  ['1','Hands-on',[['HTB CWES','https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist','h']],'A practical web exploitation exam.'],
-  ['2','Advanced',[['BSCP','https://portswigger.net/web-security/certification','h']],'From the makers of Burp, and respected by web hunters.']
- ],jobs:'Bug Bounty Hunter, Application Security Engineer, Web Pentester',sec:'Anywhere. Programs pay for bugs, not certs, and certs help when you apply for AppSec jobs.'}
+  ['1','Hands-on',[['HTB COAE','https://www.hackthebox.com/blog/htb-coae-announcement','h']],'This field is new, so there\'s no standard cert yet. Your portfolio matters most.']
+ ],jobs:'AI Red Teamer, AI Security Researcher, LLM Security Engineer',sec:'AI labs, big tech, security consultancies, and government AI safety programs'}
 ];
 var TY={n:'neutral',v:'vendor',h:'hands-on'};
 function key(r){return 'srm-'+r.id;}
-function load(r){var n=r.steps.length+(r.pf?1:0),a;try{a=JSON.parse(localStorage.getItem(key(r))||'[]');}catch(e){a=[];}var o=[];for(var i=0;i<n;i++)o.push(!!a[i]);return o;}
+/* Dec 2026: steps changed in soc, osint, bb. Old saved checkmarks are moved to the step's new place once. */
+var MIG={soc:[0,null,1,2,3,4,5,6,7],osint:[1,2,3,4,5,6,7,0,8],bb:[1,0,2,3,4,5,6,7,8]};
+function remap(id,old){var m=MIG[id];if(!m||old.length!==m.length)return old;var o=[];m.forEach(function(t,i){if(t!==null)o[t]=!!old[i];});return o;}
+function load(r){var n=r.steps.length+(r.pf?1:0),a;try{a=JSON.parse(localStorage.getItem(key(r))||'[]');}catch(e){a=[];}try{if(MIG[r.id]&&!localStorage.getItem('srm-mig-'+r.id)){a=remap(r.id,a);localStorage.setItem(key(r),JSON.stringify(a));localStorage.setItem('srm-mig-'+r.id,'1');}}catch(e){}var o=[];for(var i=0;i<n;i++)o.push(!!a[i]);return o;}
 function save(r,a){try{localStorage.setItem(key(r),JSON.stringify(a));}catch(e){}}
 var shared=null; var m=location.hash.match(/^#progress-([a-z]+)-([01]+)$/);
 if(m) shared={id:m[1],bits:m[2]};
@@ -1099,12 +1115,27 @@ var sec=document.getElementById('roadmaps'); if(!sec) return;
 var grid=sec.querySelector('.grid');
 var box=document.createElement('div'); box.className='srm'; box.id='sudochef-roadmaps';
 box.innerHTML='<div class="srm-kick">★ SUDOCHEF ROADMAPS</div>'+
- '<h3>Pick a path. Check it off. Share your progress.</h3>'+
- '<p class="srm-sub">Six step-by-step roadmaps built from resources in the Pantry, with certs ordered easiest to hardest. Your progress saves in this browser.</p>'+
+ '<h3>Pick a path and track your progress.</h3>'+
+ '<p class="srm-sub">Seven step-by-step roadmaps built from resources in the Pantry, with certs ordered easiest to hardest. Your progress saves in this browser.</p>'+
  '<div class="srm-note"><div><b>Heads up:</b> These roadmaps build foundational knowledge. Certs like OSCP and CPTS are usually for people with more hands-on experience, not beginners, so don\'t feel behind if you\'re not there yet.</div></div>'+
- '<div class="quiz-cta"><div><b>Not sure where to start?</b> Answer 10 quick questions and get a track that fits you.</div><button type="button" class="quiz-open">Take the quiz →</button></div>';
-var pick=document.createElement('details'); pick.className='srm-pick'; pick.innerHTML='<summary><span>Choose your path</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></summary>'; box.appendChild(pick);
+ '<div class="duo">'+
+  '<div class="duo-box" data-act="qs"><span class="duo-lbl">Quick start</span><span class="duo-t">Pick your study plan</span><span class="duo-s">4 taps. Get your first 3 resources and your roadmap.</span><button type="button" class="duo-btn qs-start">Start →</button></div>'+
+  '<div class="duo-box" data-act="cm"><span class="duo-lbl">Career match</span><span class="duo-t">Not sure which path fits you?</span><span class="duo-s">10 questions. Get your track and first cert.</span><button type="button" class="duo-btn quiz-open">Take the quiz →</button></div>'+
+ '</div>'+
+ '<div class="qz-ov rm-ov" id="qs-ov" hidden><div class="qz rm-pop" role="dialog" aria-modal="true" aria-label="Pick your study plan"><div class="rm-head"><h3>Pick your study plan</h3><button type="button" class="qz-x rm-x qs-x" aria-label="Close">✕</button></div><div class="srm rm-body" id="qs"><div class="qs-body"></div></div></div></div>';
+var pick=document.createElement('details'); pick.className='srm-pick'; pick.innerHTML='<summary><span>Choose your roadmap</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></summary>'; box.appendChild(pick);
 var list=document.createElement('div'); list.className='srm-list'; pick.appendChild(list);
+/* pop-out: the picker lives in an overlay; setting pick.open anywhere shows it */
+box.removeChild(pick);
+var rmBtn=document.createElement('button'); rmBtn.type='button'; rmBtn.className='rm-open'; rmBtn.innerHTML='<span>Choose your roadmap</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg>'; box.appendChild(rmBtn);
+var rov=document.createElement('div'); rov.className='qz-ov rm-ov'; rov.hidden=true;
+rov.innerHTML='<div class="qz rm-pop" role="dialog" aria-modal="true" aria-label="Choose your roadmap"><div class="rm-head"><h3>Choose your roadmap</h3><button type="button" class="qz-x rm-x" aria-label="Close">✕</button></div><div class="srm rm-body"></div></div>';
+rov.querySelector('.rm-body').appendChild(pick); document.body.appendChild(rov);
+pick.addEventListener('toggle',function(){rov.hidden=!pick.open;document.body.style.overflow=pick.open?'hidden':'';});
+rmBtn.addEventListener('click',function(){pick.open=true;});
+rov.querySelector('.rm-x').addEventListener('click',function(){pick.open=false;});
+rov.addEventListener('click',function(e){if(e.target===rov)pick.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pick.open)pick.open=false;});
 var nv=document.createElement('p'); nv.className='srm-nvnote'; nv.innerHTML='<b>Cert tags:</b> <b>neutral</b> (CompTIA, ISC2, GIAC) teaches concepts that work anywhere and travels with you to any employer. <b>vendor</b> (Cisco, AWS, Microsoft) proves you know one company\'s products, which is great when the employer runs that gear. <b>hands-on</b> (HTB, TryHackMe, OffSec, TCM) means you hack or defend in a live lab instead of answering multiple choice.'; box.appendChild(nv);
 
 sec.insertBefore(box,grid);
@@ -1113,7 +1144,7 @@ var lbl=document.createElement('div'); lbl.className='more-lbl'; lbl.textContent
 RM.forEach(function(r){
  var viewing=shared&&shared.id===r.id;
  var st=load(r);
- if(viewing){st=st.map(function(_,i){return shared.bits[i]==='1';});}
+ if(viewing){var sb=shared.bits.split('').map(function(c){return c==='1';});if(MIG[r.id]&&sb.length===MIG[r.id].length)sb=remap(r.id,sb);st=st.map(function(_,i){return !!sb[i];});}
  var d=document.createElement('details'); d.id='rm-'+r.id; if(viewing) d.open=true;
  var total=st.length;
  var html='<summary><span class="ic">'+r.ic+'</span><span class="tt">'+r.name+'<small>'+r.sub+'</small></span><span class="mini"><i></i></span><span class="pc"></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></summary><div class="srm-body">';
@@ -1177,6 +1208,72 @@ RM.forEach(function(r){
 });
 list.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();var t=document.getElementById('rm-'+g.getAttribute('data-goto'));pick.open=true;t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});});
 if(shared){var t=document.getElementById('rm-'+shared.id);if(t){pick.open=true;}if(t)setTimeout(function(){t.scrollIntoView({block:'start'});},50);}
+/* ---- Quick start: 4 taps → 3 resources, using the hidden tags ---- */
+(function(){
+ var qs=document.getElementById('qs'); if(!qs) return; var body=qs.querySelector('.qs-body');
+ var ov=document.getElementById('qs-ov');
+ function show(on){ov.hidden=!on;document.body.style.overflow=on?'hidden':'';}
+ document.querySelector('.qs-start').addEventListener('click',function(e){e.stopPropagation();show(true);});
+ [].forEach.call(document.querySelectorAll('.duo-box'),function(c){c.addEventListener('click',function(e){if(e.target.closest('button'))return;c.querySelector('button').click();});});
+ ov.querySelector('.qs-x').addEventListener('click',function(){show(false);});
+ ov.addEventListener('click',function(e){if(e.target===ov)show(false);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)show(false);});
+ var Q=[
+  {k:'topic',q:'What do you want to learn?',o:[['SOC / blue team',1,'soc'],['OSINT',1,'osint'],['Cloud',1,'cloud'],['Web and bug bounty',1,'bb'],['Pentesting / red team',1,'pt'],['AI security',1,'ai'],['Secure coding / dev',1,'dev'],['Not sure',null,null]]},
+  {k:'lvl',q:'Have you used a Linux terminal?',o:[['Never',['beginner']],['A little',['beginner','intermediate']],['Comfortable',['intermediate','advanced']]]},
+  {k:'fmt',q:'How do you learn best?',o:[['Doing labs',['lab','ctf']],['Watching',['video','course']],['Reading',['reference','guide','book','course']]]},
+  {k:'cost',q:'Budget?',o:[['Free only',['free']],['Free + paid is fine',['free','freepaid','paid']]]}
+ ];
+ var A={};
+ body.innerHTML=Q.map(function(q,i){return '<div class="qs-q">'+q.q+'</div><div class="qs-opts">'+q.o.map(function(o,j){return '<button type="button" class="qs-opt" aria-pressed="false" data-q="'+i+'" data-o="'+j+'">'+o[0]+'</button>';}).join('')+'</div>';}).join('')+'<div class="qs-out" aria-live="polite"><div class="qs-hint">Answer all 4 to see your picks.</div></div>';
+ var out=body.querySelector('.qs-out');
+ var ALL=[]; DATA.forEach(function(s){s.items.forEach(function(it){ALL.push(it);});});
+ var RANK={rec:3,pop:2,gem:1};
+ var LV={beginner:'beginner',intermediate:'intermediate',advanced:'advanced'};
+ var FM={lab:'hands-on',ctf:'CTF',video:'video',course:'course',reference:'reference',guide:'guide',book:'book',tool:'tool',list:'list',community:'community'};
+ var CO={free:'free',freepaid:'Free + Paid Option',paid:'Paid'};
+ function has(list,v){return list.indexOf(v)>-1;}
+ /* where each level starts inside a roadmap: Never adds one basics step first, Comfortable skips ahead */
+ var BASICS={pt:'Linux: Linux Journey',soc:'Networking: Cisco Networking Basics',cloud:'Networking: Cisco Networking Basics'};
+ var AHEAD={soc:3,osint:2,cloud:3,bb:3,pt:2,ai:2,dev:3};
+ var DEV={0:['CS50P — Python','Linux Journey','secureyour.sh'],1:['secureyour.sh','OWASP Cheat Sheets','OWASP Top 10'],2:['secureyour.sh','OWASP Cheat Sheets','OWASP WSTG']};
+ var BYURL={},BYNAME={}; ALL.forEach(function(it){BYURL[it.u]=it;BYNAME[it.n]=it;});
+ function cost(st){var it=BYURL[st.u]||BYNAME[st.n];return it?(it.cost||'free'):'free';}
+ function stepsOf(id){var r=(window.SRM||[]).filter(function(x){return x.id===id;})[0];return r?r.steps.map(function(x){return {n:x[0],u:x[1],d:x[2]};}):[];}
+ function picks(){
+  var id=Q[0].o[A.topic][2], lvl=A.lvl, freeOnly=A.cost===0, list=[];
+  {
+   var steps=stepsOf(id), start=lvl===2?(AHEAD[id]||0):0;
+   if(lvl===0&&BASICS[id]){var b=stepsOf('base').filter(function(x){return x.n===BASICS[id];})[0];if(b)list.push(b);}
+   list=list.concat(steps.slice(start));
+  }
+  /* Free only skips paid steps; Free + Paid Option steps stay because they have a free path */
+  return list.filter(function(st){return !(freeOnly&&cost(st)==='paid');}).slice(0,3);
+ }
+ var STEPLBL=['Start here','Then','Next step'];
+ function render(){
+  if(A.topic!=null&&!Q[0].o[A.topic][1]){
+   out.innerHTML='<div class="qs-hint">No problem. The 10-question Career match will point you to a track.</div><button type="button" class="qs-go" data-cm="1">Open Career match →</button>';return;}
+  if(['topic','lvl','fmt','cost'].some(function(k){return A[k]==null;})){out.innerHTML='<div class="qs-hint">Answer all 4 to see your picks.</div>';return;}
+  var r=picks(), rm=Q[0].o[A.topic][2];
+  if(!r.length){out.innerHTML='<div class="qs-hint">Nothing matches yet. Try "Free + paid is fine".</div>';return;}
+  out.innerHTML='<b>Your first 3 resources</b>'+r.map(function(st,i){
+   var c=cost(st);
+   return '<div class="qs-res"><div class="qs-why">'+STEPLBL[i]+(c!=='free'?' · '+CO[c]:'')+'</div><a class="qs-n" href="'+st.u+'" target="_blank" rel="noopener noreferrer">'+st.n+'</a><div class="qs-d">'+st.d+'</div></div>';
+  }).join('')+(rm?'<button type="button" class="qs-go" data-rm="'+rm+'">See the full roadmap →</button>':'');
+ }
+ body.addEventListener('click',function(e){
+  var b=e.target.closest('.qs-opt');
+  if(b){var q=+b.getAttribute('data-q'),o=+b.getAttribute('data-o');A[Q[q].k]=o;
+   [].forEach.call(body.querySelectorAll('.qs-opt[data-q="'+q+'"]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();return;}
+  var g=e.target.closest('.qs-go'); if(!g) return;
+  if(g.hasAttribute('data-cm')){show(false);document.querySelector('.duo .quiz-open').click();return;}
+  show(false);
+  var id=g.getAttribute('data-rm'), t=document.getElementById('rm-'+id), pk=document.querySelector('details.srm-pick');
+  if(pk) pk.open=true; if(t){t.open=true;t.scrollIntoView({block:'start'});}
+ });
+})();
+
 /* ---- Career quiz (popout, one question at a time) ---- */
 var QZ=[
  {q:'A friend says their account got hacked. What\'s your first instinct?',o:[
